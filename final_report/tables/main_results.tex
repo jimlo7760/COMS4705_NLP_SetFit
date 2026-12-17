@@ -1,0 +1,17 @@
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{8-shot} & \multicolumn{3}{c}{32-shot} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Enc. & Method & $(\eta,U)$ & Macro-F1 & $\Delta$ [min, max] & $(\eta,U)$ & Macro-F1 & $\Delta$ [min, max] \\
+\midrule
+\multirow{4}{*}{ST} & Frozen+LR & -- & 78.8 $\pm$ 0.3 & -- & -- & 87.3 $\pm$ 0.2 & -- \\
+ & CE tuning & 3e-5, 2,400 & 81.8 $\pm$ 0.6 & +2.9 {\scriptsize[+2.2, +3.7]} & 1e-5, 16,000 & 89.2 $\pm$ 0.3 & +1.9 {\scriptsize[+1.4, +2.3]} \\
+ & SetFit & 1e-5, 300 & 78.8 $\pm$ 0.2 & 0.0 {\scriptsize[$-$0.1, +0.1]} & 1e-5, 300 & 87.2 $\pm$ 0.2 & $-$0.1 {\scriptsize[$-$0.1, 0.0]} \\
+ & SetFit-HN & 1e-5, 300 & 82.1 $\pm$ 0.6 & +3.2 {\scriptsize[+2.4, +3.9]} & 1e-5, 300 & 88.8 $\pm$ 0.6 & +1.6 {\scriptsize[+1.1, +2.0]} \\
+\midrule
+\multirow{4}{*}{Base} & Frozen+LR & -- & 39.0 $\pm$ 1.8 & -- & -- & 55.9 $\pm$ 0.2 & -- \\
+ & CE tuning & 3e-5, 2,400 & 76.3 $\pm$ 0.3 & +37.4 {\scriptsize[+35.3, +38.7]} & 3e-5, 16,000 & 88.1 $\pm$ 0.1 & +32.2 {\scriptsize[+32.0, +32.3]} \\
+ & SetFit & 3e-5, 1,200 & 60.4 $\pm$ 2.5 & +21.4 {\scriptsize[+16.5, +24.5]} & 3e-5, 4,000 & 74.5 $\pm$ 0.8 & +18.6 {\scriptsize[+17.8, +19.5]} \\
+ & SetFit-HN & 3e-5, 1,200 & 58.8 $\pm$ 4.3 & +19.9 {\scriptsize[+16.2, +21.9]} & 3e-5, 4,000 & 75.1 $\pm$ 0.6 & +19.2 {\scriptsize[+18.6, +19.8]} \\
+\bottomrule
+\end{tabular}

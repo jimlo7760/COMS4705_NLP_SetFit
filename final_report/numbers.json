@@ -1,0 +1,2047 @@
+{
+ "selected": {
+  "rule": "highest best_val_macro_f1 over the seed-0 tuning grid (learning rate x update budget); ties -> smaller budget, then smaller learning rate",
+  "st": {
+   "SetFit": {
+    "8": {
+     "lr": 1e-05,
+     "max_updates": 300,
+     "val_macro_f1": 0.7994649796077969,
+     "best_step_in_tuning": 90,
+     "tuning_run": "setfit_k8_seed0_lr1e-05_u300_tuning",
+     "budgets": [
+      50,
+      100,
+      300,
+      600
+     ],
+     "extension_budgets": [
+      600
+     ],
+     "budget_on_grid_edge": false,
+     "candidates": {
+      "lr=1e-05,u=50": 0.7766605001338537,
+      "lr=1e-05,u=100": 0.7885453382475948,
+      "lr=1e-05,u=300": 0.7994649796077969,
+      "lr=1e-05,u=600": 0.7994153908573408,
+      "lr=3e-05,u=50": 0.7777389377740246,
+      "lr=3e-05,u=100": 0.7847338847424995,
+      "lr=3e-05,u=300": 0.7887928537058785,
+      "lr=3e-05,u=600": 0.7928345273499278
+     }
+    },
+    "32": {
+     "lr": 1e-05,
+     "max_updates": 300,
+     "val_macro_f1": 0.8736067475117052,
+     "best_step_in_tuning": 10,
+     "tuning_run": "setfit_k32_seed0_lr1e-05_u300_tuning",
+     "budgets": [
+      100,
+      300,
+      1000
+     ],
+     "extension_budgets": [],
+     "budget_on_grid_edge": false,
+     "candidates": {
+      "lr=1e-05,u=100": 0.8694856526133085,
+      "lr=1e-05,u=300": 0.8736067475117052,
+      "lr=1e-05,u=1000": 0.8736067475117052,
+      "lr=3e-05,u=100": 0.8665693453554091,
+      "lr=3e-05,u=300": 0.8692340087663386,
+      "lr=3e-05,u=1000": 0.8736067475117052
+     }
+    }
+   },
+   "CE tuning": {
+    "8": {
+     "lr": 3e-05,
+     "max_updates": 2400,
+     "val_macro_f1": 0.8088309373925352,
+     "best_step_in_tuning": 1150,
+     "tuning_run": "ce_k8_seed0_lr3e-05_hlr0.001_u2400_tuning",
+     "budgets": [
+      300,
+      600,
+      1200,
+      2400,
+      4800
+     ],
+     "extension_budgets": [
+      2400,
+      4800
+     ],
+     "budget_on_grid_edge": false,
+     "candidates": {
+      "lr=1e-05,u=300": 0.6785859162442182,
+      "lr=1e-05,u=600": 0.7231772601206503,
+      "lr=1e-05,u=1200": 0.7839063477376851,
+      "lr=1e-05,u=2400": 0.8041716970177919,
+      "lr=1e-05,u=4800": 0.802975433946463,
+      "lr=3e-05,u=300": 0.7057005495510013,
+      "lr=3e-05,u=600": 0.7696133429192463,
+      "lr=3e-05,u=1200": 0.8050465254918932,
+      "lr=3e-05,u=2400": 0.8088309373925352,
+      "lr=3e-05,u=4800": 0.8070453950580261
+     },
+     "head_lr": 0.001
+    },
+    "32": {
+     "lr": 1e-05,
+     "max_updates": 16000,
+     "val_macro_f1": 0.8979067591869648,
+     "best_step_in_tuning": 7900,
+     "tuning_run": "ce_k32_seed0_lr1e-05_hlr0.001_u16000_tuning",
+     "budgets": [
+      1000,
+      2000,
+      4000,
+      8000,
+      16000
+     ],
+     "extension_budgets": [
+      8000,
+      16000
+     ],
+     "budget_on_grid_edge": true,
+     "candidates": {
+      "lr=1e-05,u=1000": 0.7841397610383035,
+      "lr=1e-05,u=2000": 0.8506862933381661,
+      "lr=1e-05,u=4000": 0.8858937676784009,
+      "lr=1e-05,u=8000": 0.8935831008205981,
+      "lr=1e-05,u=16000": 0.8979067591869648,
+      "lr=3e-05,u=1000": 0.8396935068209679,
+      "lr=3e-05,u=2000": 0.8847995560189663,
+      "lr=3e-05,u=4000": 0.8894354657626918,
+      "lr=3e-05,u=8000": 0.8921067690504354,
+      "lr=3e-05,u=16000": 0.8925040058408512
+     },
+     "head_lr": 0.001
+    }
+   }
+  },
+  "updated_utc": "2026-12-17T03:26:03+00:00",
+  "base": {
+   "SetFit": {
+    "8": {
+     "lr": 3e-05,
+     "max_updates": 1200,
+     "val_macro_f1": 0.6022041644488967,
+     "best_step_in_tuning": 650,
+     "tuning_run": "setfit-base_k8_seed0_lr3e-05_u1200_tuning",
+     "budgets": [
+      50,
+      100,
+      300,
+      600,
+      1200
+     ],
+     "extension_budgets": [
+      600,
+      1200
+     ],
+     "budget_on_grid_edge": true,
+     "candidates": {
+      "lr=1e-05,u=50": 0.4216163909222559,
+      "lr=1e-05,u=100": 0.41931884148690585,
+      "lr=1e-05,u=300": 0.5181251447106707,
+      "lr=1e-05,u=600": 0.5430277901012782,
+      "lr=1e-05,u=1200": 0.5783789437697496,
+      "lr=3e-05,u=50": 0.42910403541279085,
+      "lr=3e-05,u=100": 0.4811181274772375,
+      "lr=3e-05,u=300": 0.5596107068354113,
+      "lr=3e-05,u=600": 0.5850359678662164,
+      "lr=3e-05,u=1200": 0.6022041644488967
+     }
+    },
+    "32": {
+     "lr": 3e-05,
+     "max_updates": 4000,
+     "val_macro_f1": 0.7537133570194687,
+     "best_step_in_tuning": 2300,
+     "tuning_run": "setfit-base_k32_seed0_lr3e-05_u4000_tuning",
+     "budgets": [
+      100,
+      300,
+      1000,
+      2000,
+      4000
+     ],
+     "extension_budgets": [
+      2000,
+      4000
+     ],
+     "budget_on_grid_edge": true,
+     "candidates": {
+      "lr=1e-05,u=100": 0.6171786151936522,
+      "lr=1e-05,u=300": 0.6729264724082709,
+      "lr=1e-05,u=1000": 0.690345290705687,
+      "lr=1e-05,u=2000": 0.7187149894863885,
+      "lr=1e-05,u=4000": 0.7433329590969288,
+      "lr=3e-05,u=100": 0.6699841916313475,
+      "lr=3e-05,u=300": 0.6811028595084672,
+      "lr=3e-05,u=1000": 0.7394826709550356,
+      "lr=3e-05,u=2000": 0.7472353291548424,
+      "lr=3e-05,u=4000": 0.7537133570194687
+     }
+    }
+   },
+   "CE tuning": {
+    "8": {
+     "lr": 3e-05,
+     "max_updates": 2400,
+     "val_macro_f1": 0.7664766832072357,
+     "best_step_in_tuning": 2100,
+     "tuning_run": "ce-base_k8_seed0_lr3e-05_hlr0.001_u2400_tuning",
+     "budgets": [
+      300,
+      600,
+      1200,
+      2400,
+      4800
+     ],
+     "extension_budgets": [
+      2400,
+      4800
+     ],
+     "budget_on_grid_edge": false,
+     "candidates": {
+      "lr=1e-05,u=300": 0.43558916143498183,
+      "lr=1e-05,u=600": 0.5651558919716574,
+      "lr=1e-05,u=1200": 0.6828565339744774,
+      "lr=1e-05,u=2400": 0.7524110051698242,
+      "lr=1e-05,u=4800": 0.7590003126337065,
+      "lr=3e-05,u=300": 0.5535940011869158,
+      "lr=3e-05,u=600": 0.6586343876623747,
+      "lr=3e-05,u=1200": 0.7505522332792878,
+      "lr=3e-05,u=2400": 0.7664766832072357,
+      "lr=3e-05,u=4800": 0.7622544781006683
+     },
+     "head_lr": 0.001
+    },
+    "32": {
+     "lr": 3e-05,
+     "max_updates": 16000,
+     "val_macro_f1": 0.8809179697432903,
+     "best_step_in_tuning": 2900,
+     "tuning_run": "ce-base_k32_seed0_lr3e-05_hlr0.001_u16000_tuning",
+     "budgets": [
+      1000,
+      2000,
+      4000,
+      8000,
+      16000
+     ],
+     "extension_budgets": [
+      8000,
+      16000
+     ],
+     "budget_on_grid_edge": true,
+     "candidates": {
+      "lr=1e-05,u=1000": 0.6837483344642629,
+      "lr=1e-05,u=2000": 0.7849286965751859,
+      "lr=1e-05,u=4000": 0.8617442039140311,
+      "lr=1e-05,u=8000": 0.8768241416404277,
+      "lr=1e-05,u=16000": 0.879326425969828,
+      "lr=3e-05,u=1000": 0.760888147923082,
+      "lr=3e-05,u=2000": 0.8471343732843162,
+      "lr=3e-05,u=4000": 0.8785181666767158,
+      "lr=3e-05,u=8000": 0.8802346367894114,
+      "lr=3e-05,u=16000": 0.8809179697432903
+     },
+     "head_lr": 0.001
+    }
+   }
+  }
+ },
+ "summary": {
+  "st|Frozen+LR|8": {
+   "n_seeds": 3.0,
+   "learning_rate": null,
+   "max_updates": null,
+   "test_macro_f1_mean": 0.788403061219936,
+   "test_macro_f1_sd": 0.002772133001080255,
+   "test_accuracy_mean": 0.7975108225108225,
+   "test_accuracy_sd": 0.002458401881298855,
+   "val_macro_f1_mean": 0.7813159257993384,
+   "best_step_median": null,
+   "train_wall_sec_mean": 0.41969999999999996,
+   "train_wall_sec_sd": 0.1513119625145348,
+   "train_sec_no_selection_mean": 0.41956666666666664,
+   "peak_gpu_memory_mb_mean": 349.4666666666667,
+   "val_within_cos_mean": 0.58151,
+   "val_between_cos_mean": 0.21253,
+   "val_cos_gap_mean": 0.3689799999999999
+  },
+  "st|CE tuning|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 2400.0,
+   "test_macro_f1_mean": 0.8178741511300543,
+   "test_macro_f1_sd": 0.005826483244430486,
+   "test_accuracy_mean": 0.8186147186147186,
+   "test_accuracy_sd": 0.0059984443552169005,
+   "val_macro_f1_mean": 0.8113102564517534,
+   "best_step_median": 1850.0,
+   "train_wall_sec_mean": 190.22016666666664,
+   "train_wall_sec_sd": 15.92122910121367,
+   "train_sec_no_selection_mean": 164.7748,
+   "peak_gpu_memory_mb_mean": 646.6666666666666,
+   "val_within_cos_mean": 0.6950166666666666,
+   "val_between_cos_mean": -0.005666666666666667,
+   "val_cos_gap_mean": 0.7006833333333334
+  },
+  "st|SetFit|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 1e-05,
+   "max_updates": 300.0,
+   "test_macro_f1_mean": 0.7880816410737599,
+   "test_macro_f1_sd": 0.001720215463292362,
+   "test_accuracy_mean": 0.7970779220779222,
+   "test_accuracy_sd": 0.001487849251609082,
+   "val_macro_f1_mean": 0.7847279390607317,
+   "best_step_median": 10.0,
+   "train_wall_sec_mean": 46.84656666666666,
+   "train_wall_sec_sd": 0.5864652192017298,
+   "train_sec_no_selection_mean": 22.398633333333333,
+   "peak_gpu_memory_mb_mean": 888.9,
+   "val_within_cos_mean": 0.6051000000000001,
+   "val_between_cos_mean": 0.22545,
+   "val_cos_gap_mean": 0.37965
+  },
+  "st|SetFit-HN|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 1e-05,
+   "max_updates": 300.0,
+   "test_macro_f1_mean": 0.8205011116615314,
+   "test_macro_f1_sd": 0.006494484751347318,
+   "test_accuracy_mean": 0.8254329004329004,
+   "test_accuracy_sd": 0.004959497505363428,
+   "val_macro_f1_mean": 0.8105255522361786,
+   "best_step_median": 300.0,
+   "train_wall_sec_mean": 48.49963333333333,
+   "train_wall_sec_sd": 0.5821638629572712,
+   "train_sec_no_selection_mean": 22.445933333333333,
+   "peak_gpu_memory_mb_mean": 891.1999999999999,
+   "val_within_cos_mean": 0.6095566666666666,
+   "val_between_cos_mean": 0.19057333333333334,
+   "val_cos_gap_mean": 0.4189866666666667
+  },
+  "st|Frozen+LR|32": {
+   "n_seeds": 3.0,
+   "learning_rate": null,
+   "max_updates": null,
+   "test_macro_f1_mean": 0.8726719096122156,
+   "test_macro_f1_sd": 0.0016509200797265218,
+   "test_accuracy_mean": 0.8741341991341991,
+   "test_accuracy_sd": 0.0016015853449078534,
+   "val_macro_f1_mean": 0.8691543271159853,
+   "best_step_median": null,
+   "train_wall_sec_mean": 1.5164333333333335,
+   "train_wall_sec_sd": 0.6599937070407063,
+   "train_sec_no_selection_mean": 1.5163333333333335,
+   "peak_gpu_memory_mb_mean": 371.56666666666666,
+   "val_within_cos_mean": 0.58151,
+   "val_between_cos_mean": 0.21253,
+   "val_cos_gap_mean": 0.3689799999999999
+  },
+  "st|CE tuning|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 1e-05,
+   "max_updates": 16000.0,
+   "test_macro_f1_mean": 0.8921128481060627,
+   "test_macro_f1_sd": 0.0030928213770982016,
+   "test_accuracy_mean": 0.891991341991342,
+   "test_accuracy_sd": 0.0029280842550798167,
+   "val_macro_f1_mean": 0.9010470227488211,
+   "best_step_median": 7200.0,
+   "train_wall_sec_mean": 1205.7112666666667,
+   "train_wall_sec_sd": 55.391772651661306,
+   "train_sec_no_selection_mean": 1131.7415333333333,
+   "peak_gpu_memory_mb_mean": 691.6666666666666,
+   "val_within_cos_mean": 0.7522666666666668,
+   "val_between_cos_mean": -0.008863333333333332,
+   "val_cos_gap_mean": 0.76113
+  },
+  "st|SetFit|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 1e-05,
+   "max_updates": 300.0,
+   "test_macro_f1_mean": 0.8720138599374084,
+   "test_macro_f1_sd": 0.0015969949404966116,
+   "test_accuracy_mean": 0.8735930735930736,
+   "test_accuracy_sd": 0.0015343557228092606,
+   "val_macro_f1_mean": 0.8713099185245762,
+   "best_step_median": 10.0,
+   "train_wall_sec_mean": 72.11243333333333,
+   "train_wall_sec_sd": 3.009723298466713,
+   "train_sec_no_selection_mean": 23.859733333333335,
+   "peak_gpu_memory_mb_mean": 982.1,
+   "val_within_cos_mean": 0.6143966666666666,
+   "val_between_cos_mean": 0.22347666666666666,
+   "val_cos_gap_mean": 0.39092
+  },
+  "st|SetFit-HN|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 1e-05,
+   "max_updates": 300.0,
+   "test_macro_f1_mean": 0.8882264046426819,
+   "test_macro_f1_sd": 0.00611360127376472,
+   "test_accuracy_mean": 0.889069264069264,
+   "test_accuracy_sd": 0.00591883502765169,
+   "val_macro_f1_mean": 0.8800342223330396,
+   "best_step_median": 200.0,
+   "train_wall_sec_mean": 73.10893333333333,
+   "train_wall_sec_sd": 3.5883283605786924,
+   "train_sec_no_selection_mean": 25.97253333333333,
+   "peak_gpu_memory_mb_mean": 980.3000000000001,
+   "val_within_cos_mean": 0.6116166666666666,
+   "val_between_cos_mean": 0.2019133333333333,
+   "val_cos_gap_mean": 0.4097033333333333
+  },
+  "base|Frozen+LR|8": {
+   "n_seeds": 3.0,
+   "learning_rate": null,
+   "max_updates": null,
+   "test_macro_f1_mean": 0.38968109246151833,
+   "test_macro_f1_sd": 0.018206790975516245,
+   "test_accuracy_mean": 0.40064935064935064,
+   "test_accuracy_sd": 0.017625414997584393,
+   "val_macro_f1_mean": 0.38152940422260845,
+   "best_step_median": null,
+   "train_wall_sec_mean": 0.3146333333333333,
+   "train_wall_sec_sd": 0.12105661210084037,
+   "train_sec_no_selection_mean": 0.3145,
+   "peak_gpu_memory_mb_mean": 349.4666666666667,
+   "val_within_cos_mean": 0.90421,
+   "val_between_cos_mean": 0.87634,
+   "val_cos_gap_mean": 0.02786
+  },
+  "base|CE tuning|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 2400.0,
+   "test_macro_f1_mean": 0.7633970305840427,
+   "test_macro_f1_sd": 0.003235190693932057,
+   "test_accuracy_mean": 0.765909090909091,
+   "test_accuracy_sd": 0.003658905087527465,
+   "val_macro_f1_mean": 0.7514584134765622,
+   "best_step_median": 1800.0,
+   "train_wall_sec_mean": 227.43376666666666,
+   "train_wall_sec_sd": 26.056830211354058,
+   "train_sec_no_selection_mean": 198.51149999999998,
+   "peak_gpu_memory_mb_mean": 646.6666666666666,
+   "val_within_cos_mean": 0.65896,
+   "val_between_cos_mean": -0.00041000000000000005,
+   "val_cos_gap_mean": 0.6593666666666667
+  },
+  "base|SetFit|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 1200.0,
+   "test_macro_f1_mean": 0.6037268918159918,
+   "test_macro_f1_sd": 0.025086072658212378,
+   "test_accuracy_mean": 0.6141774891774893,
+   "test_accuracy_sd": 0.022889802277295788,
+   "val_macro_f1_mean": 0.6109746422900312,
+   "best_step_median": 750.0,
+   "train_wall_sec_mean": 180.30423333333331,
+   "train_wall_sec_sd": 14.37061848924162,
+   "train_sec_no_selection_mean": 113.25906666666667,
+   "peak_gpu_memory_mb_mean": 890.1333333333333,
+   "val_within_cos_mean": 0.7603566666666667,
+   "val_between_cos_mean": 0.11816333333333333,
+   "val_cos_gap_mean": 0.6421933333333333
+  },
+  "base|SetFit-HN|8": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 1200.0,
+   "test_macro_f1_mean": 0.5883718716744695,
+   "test_macro_f1_sd": 0.04263944699627574,
+   "test_accuracy_mean": 0.5990259740259741,
+   "test_accuracy_sd": 0.03631867582287016,
+   "val_macro_f1_mean": 0.601511200994486,
+   "best_step_median": 400.0,
+   "train_wall_sec_mean": 179.7898,
+   "train_wall_sec_sd": 7.128215721342884,
+   "train_sec_no_selection_mean": 113.7821,
+   "peak_gpu_memory_mb_mean": 890.8666666666667,
+   "val_within_cos_mean": 0.6907566666666667,
+   "val_between_cos_mean": 0.15490333333333334,
+   "val_cos_gap_mean": 0.5358533333333333
+  },
+  "base|Frozen+LR|32": {
+   "n_seeds": 3.0,
+   "learning_rate": null,
+   "max_updates": null,
+   "test_macro_f1_mean": 0.5589889797423905,
+   "test_macro_f1_sd": 0.0020930285254068303,
+   "test_accuracy_mean": 0.5692640692640693,
+   "test_accuracy_sd": 0.003268326595355308,
+   "val_macro_f1_mean": 0.5556443224845151,
+   "best_step_median": null,
+   "train_wall_sec_mean": 1.6788999999999998,
+   "train_wall_sec_sd": 0.047414343821253056,
+   "train_sec_no_selection_mean": 1.6788333333333334,
+   "peak_gpu_memory_mb_mean": 371.56666666666666,
+   "val_within_cos_mean": 0.90421,
+   "val_between_cos_mean": 0.87634,
+   "val_cos_gap_mean": 0.02786
+  },
+  "base|CE tuning|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 16000.0,
+   "test_macro_f1_mean": 0.8810017547115842,
+   "test_macro_f1_sd": 0.0006013333204502567,
+   "test_accuracy_mean": 0.8809523809523809,
+   "test_accuracy_sd": 0.0007498055444021437,
+   "val_macro_f1_mean": 0.8768975299402655,
+   "best_step_median": 7100.0,
+   "train_wall_sec_mean": 1063.7529333333334,
+   "train_wall_sec_sd": 304.95608071657347,
+   "train_sec_no_selection_mean": 997.4940666666666,
+   "peak_gpu_memory_mb_mean": 691.6666666666666,
+   "val_within_cos_mean": 0.7779400000000001,
+   "val_between_cos_mean": -0.00781,
+   "val_cos_gap_mean": 0.7857533333333334
+  },
+  "base|SetFit|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 4000.0,
+   "test_macro_f1_mean": 0.7445923533909827,
+   "test_macro_f1_sd": 0.0083416776815029,
+   "test_accuracy_mean": 0.7483766233766235,
+   "test_accuracy_sd": 0.00893299772220615,
+   "val_macro_f1_mean": 0.7576973116796037,
+   "best_step_median": 2400.0,
+   "train_wall_sec_mean": 486.82823333333334,
+   "train_wall_sec_sd": 13.831683582389152,
+   "train_sec_no_selection_mean": 278.7330333333333,
+   "peak_gpu_memory_mb_mean": 984.0666666666666,
+   "val_within_cos_mean": 0.8344533333333333,
+   "val_between_cos_mean": 0.07146666666666666,
+   "val_cos_gap_mean": 0.7629933333333333
+  },
+  "base|SetFit-HN|32": {
+   "n_seeds": 3.0,
+   "learning_rate": 3e-05,
+   "max_updates": 4000.0,
+   "test_macro_f1_mean": 0.7506107628220899,
+   "test_macro_f1_sd": 0.00606986709125296,
+   "test_accuracy_mean": 0.7535714285714286,
+   "test_accuracy_sd": 0.00553854613936104,
+   "val_macro_f1_mean": 0.7455870194328046,
+   "best_step_median": 3300.0,
+   "train_wall_sec_mean": 479.19776666666667,
+   "train_wall_sec_sd": 7.182271908897179,
+   "train_sec_no_selection_mean": 274.0263,
+   "peak_gpu_memory_mb_mean": 982.8333333333334,
+   "val_within_cos_mean": 0.7722866666666667,
+   "val_between_cos_mean": 0.05620333333333333,
+   "val_cos_gap_mean": 0.7160833333333333
+  }
+ },
+ "paired": {
+  "base|CE tuning - Frozen+LR|8": {
+   "mean": 0.3737159381225244,
+   "min": 0.3525744278527699,
+   "max": 0.38659091221112585,
+   "acc_mean": 0.36525974025974023,
+   "per_seed": {
+    "11": 0.3819824743036776,
+    "22": 0.38659091221112585,
+    "33": 0.3525744278527699
+   },
+   "time_ratio_mean": 774.3294971501992
+  },
+  "base|SetFit - CE tuning|8": {
+   "mean": -0.159670138768051,
+   "min": -0.18784303919687462,
+   "max": -0.13707239049389353,
+   "acc_mean": -0.15173160173160172,
+   "per_seed": {
+    "11": -0.13707239049389353,
+    "22": -0.15409498661338483,
+    "33": -0.18784303919687462
+   },
+   "time_ratio_mean": 0.802692989444377
+  },
+  "base|SetFit - Frozen+LR|8": {
+   "mean": 0.21404579935447346,
+   "min": 0.16473138865589526,
+   "max": 0.24491008380978407,
+   "acc_mean": 0.21352813852813854,
+   "per_seed": {
+    "11": 0.24491008380978407,
+    "22": 0.23249592559774102,
+    "33": 0.16473138865589526
+   },
+   "time_ratio_mean": 633.8889791506439
+  },
+  "base|SetFit-HN - Frozen+LR|8": {
+   "mean": 0.19869077921295117,
+   "min": 0.16190202445308577,
+   "max": 0.2189330627124606,
+   "acc_mean": 0.1983766233766234,
+   "per_seed": {
+    "11": 0.2189330627124606,
+    "22": 0.16190202445308577,
+    "33": 0.21523725047330705
+   },
+   "time_ratio_mean": 617.4761210656285
+  },
+  "base|SetFit-HN - SetFit|8": {
+   "mean": -0.01535502014152231,
+   "min": -0.07059390114465525,
+   "max": 0.05050586181741179,
+   "acc_mean": -0.015151515151515138,
+   "per_seed": {
+    "11": -0.02597702109732347,
+    "22": -0.07059390114465525,
+    "33": 0.05050586181741179
+   },
+   "time_ratio_mean": 1.00363134137923
+  },
+  "base|CE tuning - Frozen+LR|32": {
+   "mean": 0.3220127749691936,
+   "min": 0.32029617803361543,
+   "max": 0.32299545818808273,
+   "acc_mean": 0.3116883116883117,
+   "per_seed": {
+    "11": 0.32274668868588263,
+    "22": 0.32029617803361543,
+    "33": 0.32299545818808273
+   },
+   "time_ratio_mean": 636.8707244134218
+  },
+  "base|SetFit - CE tuning|32": {
+   "mean": -0.1364094013206013,
+   "min": -0.1450228563353536,
+   "max": -0.1283515644690879,
+   "acc_mean": -0.13257575757575754,
+   "per_seed": {
+    "11": -0.1450228563353536,
+    "22": -0.1358537831573624,
+    "33": -0.1283515644690879
+   },
+   "time_ratio_mean": 0.48893540481231385
+  },
+  "base|SetFit - Frozen+LR|32": {
+   "mean": 0.18560337364859228,
+   "min": 0.17772383235052902,
+   "max": 0.19464389371899482,
+   "acc_mean": 0.17911255411255414,
+   "per_seed": {
+    "11": 0.17772383235052902,
+    "22": 0.18444239487625302,
+    "33": 0.19464389371899482
+   },
+   "time_ratio_mean": 290.2285359558578
+  },
+  "base|SetFit-HN - Frozen+LR|32": {
+   "mean": 0.19162178307969954,
+   "min": 0.1863471300915326,
+   "max": 0.19784380765655207,
+   "acc_mean": 0.1843073593073593,
+   "per_seed": {
+    "11": 0.19784380765655207,
+    "22": 0.19067441149101394,
+    "33": 0.1863471300915326
+   },
+   "time_ratio_mean": 285.49685542496445
+  },
+  "base|SetFit-HN - SetFit|32": {
+   "mean": 0.006018409431107245,
+   "min": -0.008296763627462234,
+   "max": 0.020119975306023052,
+   "acc_mean": 0.005194805194805159,
+   "per_seed": {
+    "11": 0.020119975306023052,
+    "22": 0.006232016614760916,
+    "33": -0.008296763627462234
+   },
+   "time_ratio_mean": 0.9850789416969615
+  },
+  "st|CE tuning - Frozen+LR|8": {
+   "mean": 0.029471089910118337,
+   "min": 0.022018133971760223,
+   "max": 0.03650298457832668,
+   "acc_mean": 0.021103896103896107,
+   "per_seed": {
+    "11": 0.02989215118026811,
+    "22": 0.022018133971760223,
+    "33": 0.03650298457832668
+   },
+   "time_ratio_mean": 486.9218067045694
+  },
+  "st|SetFit - CE tuning|8": {
+   "mean": -0.02979251005629439,
+   "min": -0.035711175951896656,
+   "max": -0.022399201001620628,
+   "acc_mean": -0.02153679653679652,
+   "per_seed": {
+    "11": -0.031267153215365884,
+    "22": -0.022399201001620628,
+    "33": -0.035711175951896656
+   },
+   "time_ratio_mean": 0.24731650766407076
+  },
+  "st|SetFit - Frozen+LR|8": {
+   "mean": -0.0003214201461760509,
+   "min": -0.001375002035097772,
+   "max": 0.0007918086264300239,
+   "acc_mean": -0.0004329004329004145,
+   "per_seed": {
+    "11": -0.001375002035097772,
+    "22": -0.00038106702986040464,
+    "33": 0.0007918086264300239
+   },
+   "time_ratio_mean": 120.41932237039676
+  },
+  "st|SetFit-HN - Frozen+LR|8": {
+   "mean": 0.03209805044159549,
+   "min": 0.02447472874814005,
+   "max": 0.03857576041253152,
+   "acc_mean": 0.027922077922077942,
+   "per_seed": {
+    "11": 0.02447472874814005,
+    "22": 0.03857576041253152,
+    "33": 0.033243662164114895
+   },
+   "time_ratio_mean": 124.75235843562673
+  },
+  "st|SetFit-HN - SetFit|8": {
+   "mean": 0.03241947058777154,
+   "min": 0.025849730783237823,
+   "max": 0.03895682744239193,
+   "acc_mean": 0.028354978354978355,
+   "per_seed": {
+    "11": 0.025849730783237823,
+    "22": 0.03895682744239193,
+    "33": 0.03245185353768487
+   },
+   "time_ratio_mean": 1.0352957510706051
+  },
+  "st|CE tuning - Frozen+LR|32": {
+   "mean": 0.019440938493847166,
+   "min": 0.014305325928809287,
+   "max": 0.022996935335494406,
+   "acc_mean": 0.017857142857142867,
+   "per_seed": {
+    "11": 0.021020554217237808,
+    "22": 0.014305325928809287,
+    "33": 0.022996935335494406
+   },
+   "time_ratio_mean": 893.6245548954303
+  },
+  "st|SetFit - CE tuning|32": {
+   "mean": -0.02009898816865426,
+   "min": -0.024209518382020234,
+   "max": -0.015032721998953447,
+   "acc_mean": -0.018398268398268414,
+   "per_seed": {
+    "11": -0.0210547241249891,
+    "22": -0.015032721998953447,
+    "33": -0.024209518382020234
+   },
+   "time_ratio_mean": 0.059906332691191534
+  },
+  "st|SetFit - Frozen+LR|32": {
+   "mean": -0.000658049674807093,
+   "min": -0.001212583046525828,
+   "max": -3.416990775129136e-05,
+   "acc_mean": -0.0005411255411255459,
+   "per_seed": {
+    "11": -3.416990775129136e-05,
+    "22": -0.0007273960701441595,
+    "33": -0.001212583046525828
+   },
+   "time_ratio_mean": 52.90773481008707
+  },
+  "st|SetFit-HN - Frozen+LR|32": {
+   "mean": 0.015554495030466353,
+   "min": 0.010703053228454329,
+   "max": 0.02025250895039321,
+   "acc_mean": 0.014935064935064949,
+   "per_seed": {
+    "11": 0.01570792291255152,
+    "22": 0.02025250895039321,
+    "33": 0.010703053228454329
+   },
+   "time_ratio_mean": 53.14290029883001
+  },
+  "st|SetFit-HN - SetFit|32": {
+   "mean": 0.016212544705273446,
+   "min": 0.011915636274980157,
+   "max": 0.02097990502053737,
+   "acc_mean": 0.015476190476190496,
+   "per_seed": {
+    "11": 0.01574209282030281,
+    "22": 0.02097990502053737,
+    "33": 0.011915636274980157
+   },
+   "time_ratio_mean": 1.0141485196710278
+  }
+ },
+ "geometry": {
+  "base|CE tuning|8": {
+   "val_within_cos": 0.65896,
+   "val_between_cos": -0.00041000000000000005,
+   "val_cos_gap": 0.6593666666666667
+  },
+  "base|CE tuning|32": {
+   "val_within_cos": 0.77794,
+   "val_between_cos": -0.00781,
+   "val_cos_gap": 0.7857533333333334
+  },
+  "base|Frozen+LR|8": {
+   "val_within_cos": 0.90421,
+   "val_between_cos": 0.87634,
+   "val_cos_gap": 0.02786
+  },
+  "base|Frozen+LR|32": {
+   "val_within_cos": 0.90421,
+   "val_between_cos": 0.87634,
+   "val_cos_gap": 0.02786
+  },
+  "base|SetFit|8": {
+   "val_within_cos": 0.7603566666666667,
+   "val_between_cos": 0.11816333333333333,
+   "val_cos_gap": 0.6421933333333333
+  },
+  "base|SetFit|32": {
+   "val_within_cos": 0.8344533333333333,
+   "val_between_cos": 0.07146666666666666,
+   "val_cos_gap": 0.7629933333333333
+  },
+  "base|SetFit-HN|8": {
+   "val_within_cos": 0.6907566666666667,
+   "val_between_cos": 0.15490333333333334,
+   "val_cos_gap": 0.5358533333333333
+  },
+  "base|SetFit-HN|32": {
+   "val_within_cos": 0.7722866666666666,
+   "val_between_cos": 0.05620333333333333,
+   "val_cos_gap": 0.7160833333333333
+  },
+  "st|CE tuning|8": {
+   "val_within_cos": 0.6950166666666666,
+   "val_between_cos": -0.005666666666666667,
+   "val_cos_gap": 0.7006833333333334
+  },
+  "st|CE tuning|32": {
+   "val_within_cos": 0.7522666666666668,
+   "val_between_cos": -0.008863333333333332,
+   "val_cos_gap": 0.76113
+  },
+  "st|Frozen+LR|8": {
+   "val_within_cos": 0.58151,
+   "val_between_cos": 0.21253,
+   "val_cos_gap": 0.3689799999999999
+  },
+  "st|Frozen+LR|32": {
+   "val_within_cos": 0.58151,
+   "val_between_cos": 0.21253,
+   "val_cos_gap": 0.3689799999999999
+  },
+  "st|SetFit|8": {
+   "val_within_cos": 0.6051000000000001,
+   "val_between_cos": 0.22545,
+   "val_cos_gap": 0.37965
+  },
+  "st|SetFit|32": {
+   "val_within_cos": 0.6143966666666667,
+   "val_between_cos": 0.22347666666666666,
+   "val_cos_gap": 0.39092
+  },
+  "st|SetFit-HN|8": {
+   "val_within_cos": 0.6095566666666666,
+   "val_between_cos": 0.19057333333333334,
+   "val_cos_gap": 0.4189866666666667
+  },
+  "st|SetFit-HN|32": {
+   "val_within_cos": 0.6116166666666666,
+   "val_between_cos": 0.20191333333333336,
+   "val_cos_gap": 0.4097033333333333
+  }
+ },
+ "timing": {
+  "base|CE tuning|8": {
+   "training_wall_sec_total": 227.43376666666666,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 198.51149999999998,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 28.6361,
+   "final_train_embedding_sec": 0.0,
+   "final_lr_fit_sec": 0.0,
+   "train_sec_no_selection": 198.51149999999998,
+   "peak_gpu_memory_mb": 646.6666666666666,
+   "test_inference_sec_separate": 1.0981333333333334
+  },
+  "base|CE tuning|32": {
+   "training_wall_sec_total": 1063.7529333333334,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 997.4940666666666,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 65.2007,
+   "final_train_embedding_sec": 0.0,
+   "final_lr_fit_sec": 0.0,
+   "train_sec_no_selection": 997.4940666666666,
+   "peak_gpu_memory_mb": 691.6666666666666,
+   "test_inference_sec_separate": 0.8677333333333334
+  },
+  "base|Frozen+LR|8": {
+   "training_wall_sec_total": 0.3146333333333333,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 0.0,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 0.0,
+   "final_train_embedding_sec": 0.1317,
+   "final_lr_fit_sec": 0.1828,
+   "train_sec_no_selection": 0.3145,
+   "peak_gpu_memory_mb": 349.4666666666667,
+   "test_inference_sec_separate": 0.6362666666666666
+  },
+  "base|Frozen+LR|32": {
+   "training_wall_sec_total": 1.6788999999999998,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 0.0,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 0.0,
+   "final_train_embedding_sec": 0.5006666666666667,
+   "final_lr_fit_sec": 1.1781666666666666,
+   "train_sec_no_selection": 1.6788333333333334,
+   "peak_gpu_memory_mb": 371.56666666666666,
+   "test_inference_sec_separate": 0.6303333333333333
+  },
+  "base|SetFit|8": {
+   "training_wall_sec_total": 180.30423333333331,
+   "pair_build_sec": 0.041,
+   "encoder_update_sec": 111.47586666666666,
+   "checkpoint_train_embedding_sec": 9.643866666666668,
+   "checkpoint_lr_fit_sec": 37.58646666666667,
+   "checkpoint_validation_sec": 19.610366666666668,
+   "final_train_embedding_sec": 0.2815666666666667,
+   "final_lr_fit_sec": 1.4606333333333332,
+   "train_sec_no_selection": 113.25906666666667,
+   "peak_gpu_memory_mb": 890.1333333333333,
+   "test_inference_sec_separate": 1.6129333333333333
+  },
+  "base|SetFit|32": {
+   "training_wall_sec_total": 486.82823333333334,
+   "pair_build_sec": 0.1408,
+   "encoder_update_sec": 274.5294666666667,
+   "checkpoint_train_embedding_sec": 39.39403333333333,
+   "checkpoint_lr_fit_sec": 145.04283333333333,
+   "checkpoint_validation_sec": 23.291866666666664,
+   "final_train_embedding_sec": 0.8229333333333334,
+   "final_lr_fit_sec": 3.2398333333333333,
+   "train_sec_no_selection": 278.73303333333337,
+   "peak_gpu_memory_mb": 984.0666666666666,
+   "test_inference_sec_separate": 0.9634333333333333
+  },
+  "base|SetFit-HN|8": {
+   "training_wall_sec_total": 179.78979999999999,
+   "pair_build_sec": 0.3804666666666667,
+   "encoder_update_sec": 111.96249999999999,
+   "checkpoint_train_embedding_sec": 9.824633333333333,
+   "checkpoint_lr_fit_sec": 36.7554,
+   "checkpoint_validation_sec": 19.19503333333333,
+   "final_train_embedding_sec": 0.27803333333333335,
+   "final_lr_fit_sec": 1.1611,
+   "train_sec_no_selection": 113.7821,
+   "peak_gpu_memory_mb": 890.8666666666667,
+   "test_inference_sec_separate": 1.4959666666666667
+  },
+  "base|SetFit-HN|32": {
+   "training_wall_sec_total": 479.19776666666667,
+   "pair_build_sec": 1.0494,
+   "encoder_update_sec": 268.9025,
+   "checkpoint_train_embedding_sec": 38.62656666666667,
+   "checkpoint_lr_fit_sec": 143.7099333333333,
+   "checkpoint_validation_sec": 22.499866666666666,
+   "final_train_embedding_sec": 0.7521333333333334,
+   "final_lr_fit_sec": 3.3222666666666663,
+   "train_sec_no_selection": 274.0263,
+   "peak_gpu_memory_mb": 982.8333333333334,
+   "test_inference_sec_separate": 1.0143000000000002
+  },
+  "st|CE tuning|8": {
+   "training_wall_sec_total": 190.22016666666664,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 164.7748,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 25.179233333333332,
+   "final_train_embedding_sec": 0.0,
+   "final_lr_fit_sec": 0.0,
+   "train_sec_no_selection": 164.7748,
+   "peak_gpu_memory_mb": 646.6666666666666,
+   "test_inference_sec_separate": 1.1206333333333334
+  },
+  "st|CE tuning|32": {
+   "training_wall_sec_total": 1205.711266666667,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 1131.7415333333336,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 72.8182,
+   "final_train_embedding_sec": 0.0,
+   "final_lr_fit_sec": 0.0,
+   "train_sec_no_selection": 1131.7415333333336,
+   "peak_gpu_memory_mb": 691.6666666666666,
+   "test_inference_sec_separate": 1.2372666666666665
+  },
+  "st|Frozen+LR|8": {
+   "training_wall_sec_total": 0.41969999999999996,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 0.0,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 0.0,
+   "final_train_embedding_sec": 0.12990000000000002,
+   "final_lr_fit_sec": 0.2896666666666667,
+   "train_sec_no_selection": 0.41956666666666664,
+   "peak_gpu_memory_mb": 349.4666666666667,
+   "test_inference_sec_separate": 0.6393333333333334
+  },
+  "st|Frozen+LR|32": {
+   "training_wall_sec_total": 1.5164333333333335,
+   "pair_build_sec": 0.0,
+   "encoder_update_sec": 0.0,
+   "checkpoint_train_embedding_sec": 0.0,
+   "checkpoint_lr_fit_sec": 0.0,
+   "checkpoint_validation_sec": 0.0,
+   "final_train_embedding_sec": 0.4984,
+   "final_lr_fit_sec": 1.0179333333333334,
+   "train_sec_no_selection": 1.516333333333333,
+   "peak_gpu_memory_mb": 371.56666666666666,
+   "test_inference_sec_separate": 0.6305999999999999
+  },
+  "st|SetFit|8": {
+   "training_wall_sec_total": 46.84656666666667,
+   "pair_build_sec": 0.0363,
+   "encoder_update_sec": 21.1766,
+   "checkpoint_train_embedding_sec": 2.9662,
+   "checkpoint_lr_fit_sec": 15.355633333333332,
+   "checkpoint_validation_sec": 5.999433333333333,
+   "final_train_embedding_sec": 0.21316666666666664,
+   "final_lr_fit_sec": 0.9725666666666667,
+   "train_sec_no_selection": 22.398633333333333,
+   "peak_gpu_memory_mb": 888.9,
+   "test_inference_sec_separate": 0.9662333333333334
+  },
+  "st|SetFit|32": {
+   "training_wall_sec_total": 72.11243333333333,
+   "pair_build_sec": 0.13406666666666667,
+   "encoder_update_sec": 20.096166666666665,
+   "checkpoint_train_embedding_sec": 9.5558,
+   "checkpoint_lr_fit_sec": 33.31563333333333,
+   "checkpoint_validation_sec": 5.29,
+   "final_train_embedding_sec": 0.8883666666666666,
+   "final_lr_fit_sec": 2.7411333333333334,
+   "train_sec_no_selection": 23.859733333333327,
+   "peak_gpu_memory_mb": 982.1,
+   "test_inference_sec_separate": 1.04
+  },
+  "st|SetFit-HN|8": {
+   "training_wall_sec_total": 48.49963333333334,
+   "pair_build_sec": 0.29893333333333333,
+   "encoder_update_sec": 20.690933333333334,
+   "checkpoint_train_embedding_sec": 2.9898000000000002,
+   "checkpoint_lr_fit_sec": 16.2013,
+   "checkpoint_validation_sec": 6.797466666666666,
+   "final_train_embedding_sec": 0.20423333333333335,
+   "final_lr_fit_sec": 1.2518333333333334,
+   "train_sec_no_selection": 22.445933333333333,
+   "peak_gpu_memory_mb": 891.2000000000002,
+   "test_inference_sec_separate": 0.9774333333333334
+  },
+  "st|SetFit-HN|32": {
+   "training_wall_sec_total": 73.10893333333333,
+   "pair_build_sec": 1.0910666666666666,
+   "encoder_update_sec": 20.974033333333335,
+   "checkpoint_train_embedding_sec": 9.574366666666668,
+   "checkpoint_lr_fit_sec": 31.91463333333333,
+   "checkpoint_validation_sec": 5.551466666666666,
+   "final_train_embedding_sec": 0.8328000000000001,
+   "final_lr_fit_sec": 3.0746333333333333,
+   "train_sec_no_selection": 25.97253333333333,
+   "peak_gpu_memory_mb": 980.2999999999998,
+   "test_inference_sec_separate": 1.1026
+  }
+ },
+ "confusable": {
+  "base|CE tuning|8": {
+   "pooled_rate": 0.11083333333333334,
+   "confusions": 133,
+   "gold": 1200
+  },
+  "base|CE tuning|32": {
+   "pooled_rate": 0.06666666666666667,
+   "confusions": 80,
+   "gold": 1200
+  },
+  "base|Frozen+LR|8": {
+   "pooled_rate": 0.06916666666666667,
+   "confusions": 83,
+   "gold": 1200
+  },
+  "base|Frozen+LR|32": {
+   "pooled_rate": 0.0725,
+   "confusions": 87,
+   "gold": 1200
+  },
+  "base|SetFit|8": {
+   "pooled_rate": 0.11583333333333333,
+   "confusions": 139,
+   "gold": 1200
+  },
+  "base|SetFit|32": {
+   "pooled_rate": 0.125,
+   "confusions": 150,
+   "gold": 1200
+  },
+  "base|SetFit-HN|8": {
+   "pooled_rate": 0.12,
+   "confusions": 144,
+   "gold": 1200
+  },
+  "base|SetFit-HN|32": {
+   "pooled_rate": 0.11083333333333334,
+   "confusions": 133,
+   "gold": 1200
+  },
+  "st|CE tuning|8": {
+   "pooled_rate": 0.10916666666666666,
+   "confusions": 131,
+   "gold": 1200
+  },
+  "st|CE tuning|32": {
+   "pooled_rate": 0.06583333333333333,
+   "confusions": 79,
+   "gold": 1200
+  },
+  "st|Frozen+LR|8": {
+   "pooled_rate": 0.13583333333333333,
+   "confusions": 163,
+   "gold": 1200
+  },
+  "st|Frozen+LR|32": {
+   "pooled_rate": 0.07083333333333333,
+   "confusions": 85,
+   "gold": 1200
+  },
+  "st|SetFit|8": {
+   "pooled_rate": 0.135,
+   "confusions": 162,
+   "gold": 1200
+  },
+  "st|SetFit|32": {
+   "pooled_rate": 0.07583333333333334,
+   "confusions": 91,
+   "gold": 1200
+  },
+  "st|SetFit-HN|8": {
+   "pooled_rate": 0.1125,
+   "confusions": 135,
+   "gold": 1200
+  },
+  "st|SetFit-HN|32": {
+   "pooled_rate": 0.06416666666666666,
+   "confusions": 77,
+   "gold": 1200
+  }
+ },
+ "per_class": {
+  "base|CE tuning - Frozen+LR|8": {
+   "n_consistent_gain": 77,
+   "n_consistent_loss": 0,
+   "mean": 0.37371593812252435,
+   "corr_with_baseline_f1": -0.6455761758576231,
+   "worst": [
+    {
+     "intent": "transfer_into_account",
+     "d_f1_mean": 0.13886155715453571
+    },
+    {
+     "intent": "unable_to_verify_identity",
+     "d_f1_mean": 0.14694181966567313
+    },
+    {
+     "intent": "card_swallowed",
+     "d_f1_mean": 0.15597830460097317
+    },
+    {
+     "intent": "extra_charge_on_statement",
+     "d_f1_mean": 0.1789278232478417
+    },
+    {
+     "intent": "card_payment_fee_charged",
+     "d_f1_mean": 0.18305449225075732
+    }
+   ],
+   "best": [
+    {
+     "intent": "virtual_card_not_working",
+     "d_f1_mean": 0.5791999909972261
+    },
+    {
+     "intent": "contactless_not_working",
+     "d_f1_mean": 0.5883673831042252
+    },
+    {
+     "intent": "pending_cash_withdrawal",
+     "d_f1_mean": 0.6435428015116673
+    },
+    {
+     "intent": "passcode_forgotten",
+     "d_f1_mean": 0.6554273301648835
+    },
+    {
+     "intent": "automatic_top_up",
+     "d_f1_mean": 0.7146902658892221
+    }
+   ]
+  },
+  "base|SetFit - Frozen+LR|8": {
+   "n_consistent_gain": 58,
+   "n_consistent_loss": 0,
+   "mean": 0.21404579935447343,
+   "corr_with_baseline_f1": -0.4389491959425436,
+   "worst": [
+    {
+     "intent": "why_verify_identity",
+     "d_f1_mean": -0.070285493092928
+    },
+    {
+     "intent": "unable_to_verify_identity",
+     "d_f1_mean": -0.025636079455050215
+    },
+    {
+     "intent": "extra_charge_on_statement",
+     "d_f1_mean": -0.01711563520940984
+    },
+    {
+     "intent": "transfer_timing",
+     "d_f1_mean": 0.010626889284570876
+    },
+    {
+     "intent": "card_swallowed",
+     "d_f1_mean": 0.02413095506401793
+    }
+   ],
+   "best": [
+    {
+     "intent": "atm_support",
+     "d_f1_mean": 0.4034932731527159
+    },
+    {
+     "intent": "activate_my_card",
+     "d_f1_mean": 0.4091765224132553
+    },
+    {
+     "intent": "get_physical_card",
+     "d_f1_mean": 0.4287382457106685
+    },
+    {
+     "intent": "getting_virtual_card",
+     "d_f1_mean": 0.48658862927812097
+    },
+    {
+     "intent": "passcode_forgotten",
+     "d_f1_mean": 0.6137903101338762
+    }
+   ]
+  },
+  "base|SetFit-HN - Frozen+LR|8": {
+   "n_consistent_gain": 55,
+   "n_consistent_loss": 3,
+   "mean": 0.19869077921295128,
+   "corr_with_baseline_f1": -0.4264091553339643,
+   "worst": [
+    {
+     "intent": "transfer_timing",
+     "d_f1_mean": -0.09666619071834544
+    },
+    {
+     "intent": "card_swallowed",
+     "d_f1_mean": -0.09557980889375058
+    },
+    {
+     "intent": "why_verify_identity",
+     "d_f1_mean": -0.06185468993898113
+    },
+    {
+     "intent": "unable_to_verify_identity",
+     "d_f1_mean": -0.06060282557677003
+    },
+    {
+     "intent": "extra_charge_on_statement",
+     "d_f1_mean": -0.020877840128455727
+    }
+   ],
+   "best": [
+    {
+     "intent": "activate_my_card",
+     "d_f1_mean": 0.4115340337224107
+    },
+    {
+     "intent": "get_physical_card",
+     "d_f1_mean": 0.42668679207191323
+    },
+    {
+     "intent": "getting_virtual_card",
+     "d_f1_mean": 0.4613843219123191
+    },
+    {
+     "intent": "automatic_top_up",
+     "d_f1_mean": 0.47466559214442344
+    },
+    {
+     "intent": "passcode_forgotten",
+     "d_f1_mean": 0.6223975249488755
+    }
+   ]
+  },
+  "base|SetFit-HN - SetFit|8": {
+   "n_consistent_gain": 6,
+   "n_consistent_loss": 18,
+   "mean": -0.015355020141522187,
+   "corr_with_baseline_f1": -0.18305094772559732,
+   "worst": [
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": -0.2829439591596549
+    },
+    {
+     "intent": "atm_support",
+     "d_f1_mean": -0.2633796943094856
+    },
+    {
+     "intent": "top_up_by_bank_transfer_charge",
+     "d_f1_mean": -0.20061453134787124
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": -0.1869200545103656
+    },
+    {
+     "intent": "declined_cash_withdrawal",
+     "d_f1_mean": -0.1731453708510049
+    }
+   ],
+   "best": [
+    {
+     "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+     "d_f1_mean": 0.08957257597893087
+    },
+    {
+     "intent": "apple_pay_or_google_pay",
+     "d_f1_mean": 0.11088525485580136
+    },
+    {
+     "intent": "topping_up_by_card",
+     "d_f1_mean": 0.12009201958428566
+    },
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": 0.1326093758889458
+    },
+    {
+     "intent": "verify_top_up",
+     "d_f1_mean": 0.16786708600439218
+    }
+   ]
+  },
+  "base|CE tuning - Frozen+LR|32": {
+   "n_consistent_gain": 77,
+   "n_consistent_loss": 0,
+   "mean": 0.32201277496919356,
+   "corr_with_baseline_f1": -0.9081203825982471,
+   "worst": [
+    {
+     "intent": "disposable_card_limits",
+     "d_f1_mean": 0.06349033135329225
+    },
+    {
+     "intent": "direct_debit_payment_not_recognised",
+     "d_f1_mean": 0.06517302696778766
+    },
+    {
+     "intent": "age_limit",
+     "d_f1_mean": 0.07086832481502103
+    },
+    {
+     "intent": "country_support",
+     "d_f1_mean": 0.1493636344584854
+    },
+    {
+     "intent": "atm_support",
+     "d_f1_mean": 0.15113811321746087
+    }
+   ],
+   "best": [
+    {
+     "intent": "wrong_exchange_rate_for_cash_withdrawal",
+     "d_f1_mean": 0.5879224511336182
+    },
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": 0.6001717444079183
+    },
+    {
+     "intent": "declined_card_payment",
+     "d_f1_mean": 0.6263697179345237
+    },
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": 0.6320745356246985
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.8631214074252048
+    }
+   ]
+  },
+  "base|SetFit - Frozen+LR|32": {
+   "n_consistent_gain": 64,
+   "n_consistent_loss": 3,
+   "mean": 0.18560337364859233,
+   "corr_with_baseline_f1": -0.6838463667860258,
+   "worst": [
+    {
+     "intent": "verify_my_identity",
+     "d_f1_mean": -0.0779751533799018
+    },
+    {
+     "intent": "unable_to_verify_identity",
+     "d_f1_mean": -0.06178225443419435
+    },
+    {
+     "intent": "disposable_card_limits",
+     "d_f1_mean": -0.05001528342898839
+    },
+    {
+     "intent": "why_verify_identity",
+     "d_f1_mean": 0.018062998146118336
+    },
+    {
+     "intent": "direct_debit_payment_not_recognised",
+     "d_f1_mean": 0.02090423412044103
+    }
+   ],
+   "best": [
+    {
+     "intent": "declined_card_payment",
+     "d_f1_mean": 0.4425617520669283
+    },
+    {
+     "intent": "virtual_card_not_working",
+     "d_f1_mean": 0.4591762031535997
+    },
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": 0.47542151472531224
+    },
+    {
+     "intent": "wrong_exchange_rate_for_cash_withdrawal",
+     "d_f1_mean": 0.5152010771323422
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.7850877192982456
+    }
+   ]
+  },
+  "base|SetFit-HN - Frozen+LR|32": {
+   "n_consistent_gain": 64,
+   "n_consistent_loss": 1,
+   "mean": 0.1916217830796996,
+   "corr_with_baseline_f1": -0.6560807121597015,
+   "worst": [
+    {
+     "intent": "card_acceptance",
+     "d_f1_mean": -0.07851876972613699
+    },
+    {
+     "intent": "verify_my_identity",
+     "d_f1_mean": -0.05179687915280029
+    },
+    {
+     "intent": "declined_cash_withdrawal",
+     "d_f1_mean": -0.04914960616671917
+    },
+    {
+     "intent": "transfer_timing",
+     "d_f1_mean": -0.03078813203869148
+    },
+    {
+     "intent": "beneficiary_not_allowed",
+     "d_f1_mean": -0.030776188869816885
+    }
+   ],
+   "best": [
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.3968487993487993
+    },
+    {
+     "intent": "virtual_card_not_working",
+     "d_f1_mean": 0.42185006264464886
+    },
+    {
+     "intent": "wrong_exchange_rate_for_cash_withdrawal",
+     "d_f1_mean": 0.5228935289165201
+    },
+    {
+     "intent": "declined_card_payment",
+     "d_f1_mean": 0.5270501657301944
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.7279557287809474
+    }
+   ]
+  },
+  "base|SetFit-HN - SetFit|32": {
+   "n_consistent_gain": 21,
+   "n_consistent_loss": 15,
+   "mean": 0.006018409431107258,
+   "corr_with_baseline_f1": -0.24957332719805755,
+   "worst": [
+    {
+     "intent": "card_acceptance",
+     "d_f1_mean": -0.19128840196419206
+    },
+    {
+     "intent": "top_up_by_bank_transfer_charge",
+     "d_f1_mean": -0.1588140001396008
+    },
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": -0.15799904174728369
+    },
+    {
+     "intent": "declined_cash_withdrawal",
+     "d_f1_mean": -0.15667797795981525
+    },
+    {
+     "intent": "transfer_timing",
+     "d_f1_mean": -0.14591582870799563
+    }
+   ],
+   "best": [
+    {
+     "intent": "declined_transfer",
+     "d_f1_mean": 0.11125548772607596
+    },
+    {
+     "intent": "automatic_top_up",
+     "d_f1_mean": 0.13684255684255683
+    },
+    {
+     "intent": "get_disposable_virtual_card",
+     "d_f1_mean": 0.14482124899846419
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.2182883735522593
+    },
+    {
+     "intent": "top_up_reverted",
+     "d_f1_mean": 0.22955146938777427
+    }
+   ]
+  },
+  "st|CE tuning - Frozen+LR|8": {
+   "n_consistent_gain": 17,
+   "n_consistent_loss": 4,
+   "mean": 0.029471089910118313,
+   "corr_with_baseline_f1": -0.6906491890519507,
+   "worst": [
+    {
+     "intent": "why_verify_identity",
+     "d_f1_mean": -0.09915984543844684
+    },
+    {
+     "intent": "extra_charge_on_statement",
+     "d_f1_mean": -0.07267327445783156
+    },
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": -0.0682544375430401
+    },
+    {
+     "intent": "lost_or_stolen_card",
+     "d_f1_mean": -0.06492978055958538
+    },
+    {
+     "intent": "lost_or_stolen_phone",
+     "d_f1_mean": -0.0540768829501224
+    }
+   ],
+   "best": [
+    {
+     "intent": "pending_cash_withdrawal",
+     "d_f1_mean": 0.12719179884521944
+    },
+    {
+     "intent": "topping_up_by_card",
+     "d_f1_mean": 0.172398665754963
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": 0.2291690056317559
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.2916558547704277
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.32749162678740146
+    }
+   ]
+  },
+  "st|SetFit - Frozen+LR|8": {
+   "n_consistent_gain": 1,
+   "n_consistent_loss": 0,
+   "mean": -0.00032142014617604414,
+   "corr_with_baseline_f1": 0.014195476689207304,
+   "worst": [
+    {
+     "intent": "declined_cash_withdrawal",
+     "d_f1_mean": -0.03624701021961293
+    },
+    {
+     "intent": "top_up_by_bank_transfer_charge",
+     "d_f1_mean": -0.028330569375345505
+    },
+    {
+     "intent": "card_swallowed",
+     "d_f1_mean": -0.021816542709037618
+    },
+    {
+     "intent": "lost_or_stolen_card",
+     "d_f1_mean": -0.017428200039741437
+    },
+    {
+     "intent": "reverted_card_payment?",
+     "d_f1_mean": -0.017068273092369468
+    }
+   ],
+   "best": [
+    {
+     "intent": "receiving_money",
+     "d_f1_mean": 0.01575749409365712
+    },
+    {
+     "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+     "d_f1_mean": 0.016478220167073454
+    },
+    {
+     "intent": "getting_spare_card",
+     "d_f1_mean": 0.017948717948717958
+    },
+    {
+     "intent": "Refund_not_showing_up",
+     "d_f1_mean": 0.018354978354978346
+    },
+    {
+     "intent": "card_arrival",
+     "d_f1_mean": 0.029166666666666674
+    }
+   ]
+  },
+  "st|SetFit-HN - Frozen+LR|8": {
+   "n_consistent_gain": 28,
+   "n_consistent_loss": 1,
+   "mean": 0.03209805044159548,
+   "corr_with_baseline_f1": -0.6840805320228248,
+   "worst": [
+    {
+     "intent": "virtual_card_not_working",
+     "d_f1_mean": -0.040649482157352944
+    },
+    {
+     "intent": "card_payment_fee_charged",
+     "d_f1_mean": -0.032590802660823814
+    },
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": -0.02567029329649173
+    },
+    {
+     "intent": "top_up_limits",
+     "d_f1_mean": -0.025079744771808854
+    },
+    {
+     "intent": "cash_withdrawal_charge",
+     "d_f1_mean": -0.019250759893421288
+    }
+   ],
+   "best": [
+    {
+     "intent": "pending_top_up",
+     "d_f1_mean": 0.1250619750619751
+    },
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": 0.12871035406246675
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.14494764494764498
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": 0.2265812486148332
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.2567220441075125
+    }
+   ]
+  },
+  "st|SetFit-HN - SetFit|8": {
+   "n_consistent_gain": 28,
+   "n_consistent_loss": 0,
+   "mean": 0.032419470587771525,
+   "corr_with_baseline_f1": -0.6820902296649184,
+   "worst": [
+    {
+     "intent": "virtual_card_not_working",
+     "d_f1_mean": -0.04599637834931958
+    },
+    {
+     "intent": "card_payment_fee_charged",
+     "d_f1_mean": -0.044575821387415594
+    },
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": -0.0319623623629243
+    },
+    {
+     "intent": "exchange_rate",
+     "d_f1_mean": -0.025990805060572497
+    },
+    {
+     "intent": "card_arrival",
+     "d_f1_mean": -0.021956287273188695
+    }
+   ],
+   "best": [
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": 0.12902273007082155
+    },
+    {
+     "intent": "pending_top_up",
+     "d_f1_mean": 0.13005392353218445
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.14317459530225493
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": 0.23396713757966955
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.24449982188529026
+    }
+   ]
+  },
+  "st|CE tuning - Frozen+LR|32": {
+   "n_consistent_gain": 30,
+   "n_consistent_loss": 7,
+   "mean": 0.01944093849384715,
+   "corr_with_baseline_f1": -0.5706499199352834,
+   "worst": [
+    {
+     "intent": "balance_not_updated_after_bank_transfer",
+     "d_f1_mean": -0.05173177465602674
+    },
+    {
+     "intent": "country_support",
+     "d_f1_mean": -0.048676910278265484
+    },
+    {
+     "intent": "direct_debit_payment_not_recognised",
+     "d_f1_mean": -0.043355800967711446
+    },
+    {
+     "intent": "top_up_by_card_charge",
+     "d_f1_mean": -0.035693797821169104
+    },
+    {
+     "intent": "card_acceptance",
+     "d_f1_mean": -0.03231357120246011
+    }
+   ],
+   "best": [
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.0856180856180856
+    },
+    {
+     "intent": "request_refund",
+     "d_f1_mean": 0.087381874947927
+    },
+    {
+     "intent": "beneficiary_not_allowed",
+     "d_f1_mean": 0.08974678428585363
+    },
+    {
+     "intent": "cash_withdrawal_not_recognised",
+     "d_f1_mean": 0.1172477161991667
+    },
+    {
+     "intent": "topping_up_by_card",
+     "d_f1_mean": 0.15376122120101407
+    }
+   ]
+  },
+  "st|SetFit - Frozen+LR|32": {
+   "n_consistent_gain": 1,
+   "n_consistent_loss": 0,
+   "mean": -0.000658049674807106,
+   "corr_with_baseline_f1": 0.12588952667322675,
+   "worst": [
+    {
+     "intent": "pending_cash_withdrawal",
+     "d_f1_mean": -0.029526029526029524
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": -0.02156862745098039
+    },
+    {
+     "intent": "card_about_to_expire",
+     "d_f1_mean": -0.01838490727379616
+    },
+    {
+     "intent": "country_support",
+     "d_f1_mean": -0.017429193899782147
+    },
+    {
+     "intent": "pending_transfer",
+     "d_f1_mean": -0.016100232002816295
+    }
+   ],
+   "best": [
+    {
+     "intent": "verify_my_identity",
+     "d_f1_mean": 0.013486370157819247
+    },
+    {
+     "intent": "card_not_working",
+     "d_f1_mean": 0.01358060465565536
+    },
+    {
+     "intent": "lost_or_stolen_card",
+     "d_f1_mean": 0.014153707459995482
+    },
+    {
+     "intent": "compromised_card",
+     "d_f1_mean": 0.022441160372194863
+    },
+    {
+     "intent": "request_refund",
+     "d_f1_mean": 0.02433010027946736
+    }
+   ]
+  },
+  "st|SetFit-HN - Frozen+LR|32": {
+   "n_consistent_gain": 20,
+   "n_consistent_loss": 0,
+   "mean": 0.01555449503046616,
+   "corr_with_baseline_f1": -0.3606625921716999,
+   "worst": [
+    {
+     "intent": "get_physical_card",
+     "d_f1_mean": -0.011950239984327538
+    },
+    {
+     "intent": "card_about_to_expire",
+     "d_f1_mean": -0.007236413283365255
+    },
+    {
+     "intent": "pending_card_payment",
+     "d_f1_mean": -0.007150553433245184
+    },
+    {
+     "intent": "card_linking",
+     "d_f1_mean": -0.005330716155057091
+    },
+    {
+     "intent": "transfer_fee_charged",
+     "d_f1_mean": -0.004393208830373825
+    }
+   ],
+   "best": [
+    {
+     "intent": "card_not_working",
+     "d_f1_mean": 0.043628372064960654
+    },
+    {
+     "intent": "lost_or_stolen_card",
+     "d_f1_mean": 0.05118271261044275
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.05910500142700492
+    },
+    {
+     "intent": "request_refund",
+     "d_f1_mean": 0.06369803181607359
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": 0.08662083730576879
+    }
+   ]
+  },
+  "st|SetFit-HN - SetFit|32": {
+   "n_consistent_gain": 21,
+   "n_consistent_loss": 0,
+   "mean": 0.016212544705273266,
+   "corr_with_baseline_f1": -0.44073752703026203,
+   "worst": [
+    {
+     "intent": "get_physical_card",
+     "d_f1_mean": -0.011950239984327538
+    },
+    {
+     "intent": "pending_card_payment",
+     "d_f1_mean": -0.010864294274357275
+    },
+    {
+     "intent": "exchange_charge",
+     "d_f1_mean": -0.007917903839141557
+    },
+    {
+     "intent": "compromised_card",
+     "d_f1_mean": -0.007411547043480127
+    },
+    {
+     "intent": "card_linking",
+     "d_f1_mean": -0.005330716155057091
+    }
+   ],
+   "best": [
+    {
+     "intent": "extra_charge_on_statement",
+     "d_f1_mean": 0.04409965483205073
+    },
+    {
+     "intent": "pending_transfer",
+     "d_f1_mean": 0.0460156717392279
+    },
+    {
+     "intent": "supported_cards_and_currencies",
+     "d_f1_mean": 0.04888629888629888
+    },
+    {
+     "intent": "top_up_failed",
+     "d_f1_mean": 0.0678599920478415
+    },
+    {
+     "intent": "card_payment_not_recognised",
+     "d_f1_mean": 0.08817666120386554
+    }
+   ]
+  }
+ },
+ "best_steps": {
+  "base|CE tuning|8": [
+   2200,
+   1800,
+   1550
+  ],
+  "base|CE tuning|32": [
+   7300,
+   6300,
+   7100
+  ],
+  "base|Frozen+LR|8": [
+   null,
+   null,
+   null
+  ],
+  "base|Frozen+LR|32": [
+   null,
+   null,
+   null
+  ],
+  "base|SetFit|8": [
+   900,
+   600,
+   750
+  ],
+  "base|SetFit|32": [
+   2400,
+   3500,
+   2400
+  ],
+  "base|SetFit-HN|8": [
+   500,
+   250,
+   400
+  ],
+  "base|SetFit-HN|32": [
+   3600,
+   2600,
+   3300
+  ],
+  "st|CE tuning|8": [
+   1400,
+   1850,
+   2200
+  ],
+  "st|CE tuning|32": [
+   5500,
+   14200,
+   7200
+  ],
+  "st|Frozen+LR|8": [
+   null,
+   null,
+   null
+  ],
+  "st|Frozen+LR|32": [
+   null,
+   null,
+   null
+  ],
+  "st|SetFit|8": [
+   40,
+   10,
+   10
+  ],
+  "st|SetFit|32": [
+   10,
+   10,
+   70
+  ],
+  "st|SetFit-HN|8": [
+   100,
+   300,
+   300
+  ],
+  "st|SetFit-HN|32": [
+   200,
+   200,
+   100
+  ]
+ }
+}

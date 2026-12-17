@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{8-shot} & \multicolumn{3}{c}{32-shot} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & Updates & Time (s) & No sel. (s) & Updates & Time (s) & No sel. (s) \\
+\midrule
+Frozen+LR & 0 & 1.4 & 1.4 & 0 & 2.7 & 2.7 \\
+CE tuning & 2,400 & 96.7 & 83.9 & 16,000 & 594.8 & 557.0 \\
+SetFit & 300 & 25.5 & 12.8 & 300 & 41.5 & 13.5 \\
+SetFit-HN & 300 & 24.0 & 12.5 & 300 & 40.3 & 14.8 \\
+\bottomrule
+\end{tabular}
