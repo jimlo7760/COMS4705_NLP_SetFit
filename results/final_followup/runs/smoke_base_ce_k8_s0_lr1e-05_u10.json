@@ -1,0 +1,80 @@
+{
+  "job": {
+    "id": "smoke_base_ce_k8_s0_lr1e-05_u10",
+    "group": "smoke",
+    "model": "base",
+    "method": "ce",
+    "k": 8,
+    "seed": 0,
+    "lr": 1e-05,
+    "head_lr": 0.001,
+    "updates": 10,
+    "eval_steps": [
+      10
+    ]
+  },
+  "best_step": 10,
+  "best_val_macro_f1": 0.002364070308321179,
+  "coarse_grid_best": {
+    "step": 10,
+    "train_loss": 4.347369003295898,
+    "val_macro_f1": 0.002364070308321179,
+    "val_accuracy": 0.017616580310880828,
+    "next_update_learning_rates": [
+      0.0,
+      0.0
+    ]
+  },
+  "history": [
+    {
+      "step": 10,
+      "train_loss": 4.347369003295898,
+      "val_macro_f1": 0.002364070308321179,
+      "val_accuracy": 0.017616580310880828,
+      "next_update_learning_rates": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "loss_curve": [
+    [
+      10,
+      4.347369003295898
+    ]
+  ],
+  "n_pairs": 0,
+  "n_train": 616,
+  "n_val": 965,
+  "test_macro_f1": null,
+  "timing": {
+    "training_wall_sec": 0.7665380370017374,
+    "components_sec": {
+      "encoder_update": 0.45283052700142434,
+      "checkpoint_validation": 0.20793778500046756,
+      "checkpoint_selection": 0.07298825700127054
+    },
+    "artifact_write_sec": 0.08669687999827147
+  },
+  "peak_gpu_memory_mib": 677.2,
+  "classifier_info": {},
+  "protocol_sha256": "5abd5a2808e3959a3a86ad29e3d11311c4ee675ac5d341da2348c76090c7dcc1",
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "code_fingerprint": "1785920455c4f454",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "gpu_memory_gb": 22.0,
+    "transformers": "5.20.2",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "model_id": "nreimers/MiniLM-L6-H384-uncased",
+  "model_revision": "3276f0fac9d818781d7a1327b3ff818fc4e643c0",
+  "encode_batch_size": 256,
+  "amp_fp16": true
+}

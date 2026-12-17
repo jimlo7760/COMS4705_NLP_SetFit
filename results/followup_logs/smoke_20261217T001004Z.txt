@@ -1,0 +1,38 @@
+[00:10:09] [1/3] smoke_sentence_frozen_k8_s0_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:01<00:00,  3.36it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  3.92it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3283.15it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:10:15] smoke_sentence_frozen_k8_s0_u0 step 0: val F1 0.78115
+[00:10:15] [2/3] smoke_sentence_setfit_k8_s0_lr1e-05_u10 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1184.50it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3009.32it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:10:17] smoke_sentence_setfit_k8_s0_lr1e-05_u10 step 0: val F1 0.78115
+[00:10:18] smoke_sentence_setfit_k8_s0_lr1e-05_u10 step 10: val F1 0.77852
+[00:10:19] [3/3] smoke_sentence_ce_k8_s0_lr1e-05_u10 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1206.55it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3045.95it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:10:20] smoke_sentence_ce_k8_s0_lr1e-05_u10 step 10: val F1 0.02378

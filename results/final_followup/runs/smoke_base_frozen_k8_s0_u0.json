@@ -1,0 +1,67 @@
+{
+  "job": {
+    "id": "smoke_base_frozen_k8_s0_u0",
+    "group": "smoke",
+    "model": "base",
+    "method": "frozen",
+    "k": 8,
+    "seed": 0,
+    "lr": null,
+    "head_lr": null,
+    "updates": 0,
+    "eval_steps": [
+      0
+    ]
+  },
+  "best_step": 0,
+  "best_val_macro_f1": 0.38656777620422916,
+  "coarse_grid_best": null,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": null,
+      "val_macro_f1": 0.38656777620422916,
+      "val_accuracy": 0.39792746113989635,
+      "lr_n_iter": 5,
+      "lr_converged": true
+    }
+  ],
+  "loss_curve": [],
+  "n_pairs": 0,
+  "n_train": 616,
+  "n_val": 965,
+  "test_macro_f1": null,
+  "timing": {
+    "training_wall_sec": 0.865144784000222,
+    "components_sec": {
+      "final_train_embedding": 0.5160761610004556,
+      "final_lr_fit": 0.34896386100081145,
+      "baseline_validation": 0.30096014000082505
+    },
+    "artifact_write_sec": 0.0877907909998612
+  },
+  "peak_gpu_memory_mib": 323.6,
+  "classifier_info": {
+    "lr_n_iter": 5,
+    "lr_converged": true
+  },
+  "protocol_sha256": "5abd5a2808e3959a3a86ad29e3d11311c4ee675ac5d341da2348c76090c7dcc1",
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "code_fingerprint": "1785920455c4f454",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "gpu_memory_gb": 22.0,
+    "transformers": "5.20.2",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "model_id": "nreimers/MiniLM-L6-H384-uncased",
+  "model_revision": "3276f0fac9d818781d7a1327b3ff818fc4e643c0",
+  "encode_batch_size": 256,
+  "amp_fp16": true
+}

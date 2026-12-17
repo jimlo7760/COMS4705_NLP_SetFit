@@ -1,0 +1,17 @@
+{
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "code_fingerprint": "1785920455c4f454",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.0",
+  "gpu_memory_gb": 22.0,
+  "transformers": "5.20.2",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "amp_fp16": true,
+  "encode_batch_size": 256,
+  "threads": 4
+}
