@@ -8,7 +8,7 @@ from .utils import TimeLedger, peak_memory_mb, reset_peak_memory, set_seed, wall
 
 def run_frozen(spec: RunSpec, data: RunData, encoder_factory, device, use_amp: bool):
     set_seed(spec.seed)
-    enc = encoder_factory()
+    enc = encoder_factory(spec.encoder)
     texts = data.train["text"].tolist()
     y = data.train["label_id"].to_numpy()
 

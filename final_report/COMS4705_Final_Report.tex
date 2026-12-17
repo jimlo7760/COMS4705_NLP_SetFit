@@ -1,0 +1,252 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xparse}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+
+\newif\ifshowinstructions
+\showinstructionstrue
+% HIDE INSTRUCTIONS: uncomment the next line before compiling your submission.
+\showinstructionsfalse
+
+\newcommand{\note}[1]{\ifshowinstructions#1\fi}
+\NewDocumentEnvironment{instructions}{+b}
+  {\ifshowinstructions #1\par\fi}
+  {}
+
+\NewDocumentCommand{\projecttitle}{m m m O{} O{}}{%
+  \title{%
+    #1\\[0.7em]
+    {\normalsize\normalfont
+      Columbia COMS 4705 Final Project
+    }\\[0.8em]
+    \parbox{0.95\textwidth}{%
+      \normalfont\small\centering
+
+      \textbf{Keywords:} \textit{#2}
+      \par\vspace{0.4em}
+
+      \textbf{TA Mentor:} #3%
+
+      \if\relax\detokenize{#4}\relax\else
+        \par\vspace{0.4em}
+        \textbf{External Collaborators:} #4%
+      \fi
+
+      \if\relax\detokenize{#5}\relax\else
+        \par\vspace{0.4em}
+        \textbf{Sharing Project:} #5%
+      \fi
+      \par
+    }%
+  }%
+}
+
+%%%%%%
+
+\projecttitle
+  {When Does SetFit Help? Budgets, Pretraining and Hard Negatives in Few-Shot Banking Intent Classification}
+  {intent detection, few-shot classification, contrastive learning, SetFit}
+  {Rishika Mamidibathula}
+  []
+  []
+
+\author{
+  Tian Zhou \\
+  Columbia University \\
+  \texttt{tz2751@columbia.edu}
+  \And
+  Liping Zhu \\
+  Columbia University \\
+  \texttt{lz3147@columbia.edu}
+  \And
+  Jim Lu \\
+  Columbia University \\
+  \texttt{yl6325@columbia.edu}
+}
+
+% Every number cited in the prose comes from tables/numbers.tex, which
+% experiments/make_report_assets.py writes from results_final/. A missing key prints as ??key??.
+\newcommand{\resdef}[2]{\expandafter\def\csname res@#1\endcsname{#2}}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{??#1??}\fi}
+\IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
+
+\newcommand{\fz}{Frozen+LR}
+\newcommand{\ce}{CE tuning}
+\newcommand{\sfit}{SetFit}
+\newcommand{\hn}{SetFit-HN}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Few-shot intent detection must separate fine-grained intents using a handful of labeled requests each. SetFit adapts a pretrained sentence encoder with contrastive sentence pairs before fitting a logistic-regression classifier and reports strong few-shot results, but its encoders are already contrastively pretrained, and its own comparison with a frozen copy of its encoder covers only tasks with 2--6 classes. We measure what SetFit's pair training adds on BANKING77 (77 banking intents) with 8 and 32 examples per intent. All methods share the encoder, training samples, classifier and selection data; every method's learning rate and update budget are tuned on the same validation set; and test scores are paired over three samples. We also start every method from the non-contrastive checkpoint that all-MiniLM-L6-v2 was trained from, and test a hard-negative variant of SetFit. With random pairs, SetFit does not improve on the frozen encoder: its best checkpoints come early, and its test macro-F1 stays within \res{st-sffz-maxabs} points of the frozen encoder's on every seed. Drawing half of each text's negatives from its nearest other-intent neighbors turns the same training into gains of \res{st-hnfz-8-d} and \res{st-hnfz-32-d} points at 8 and 32 shots on every seed, matching cross-entropy fine-tuning at 8 shots in a fraction of its training time. Cross-entropy fine-tuning, the weakest method at our milestone, needs 8--16 times more updates than we first gave it and then ties or leads. Without contrastive pretraining, the frozen encoder maps all requests into a narrow cone and every adaptation gains \res{base-mingain}--\res{base-maxgain} points. SetFit's small gain on BANKING77 thus reflects the strength of its pretrained encoder, and its pairs must be hard to add more.
+\end{abstract}
+
+\section{Introduction}
+Intent detection maps a user request to one of a fixed set of intents and is the first decision a task-oriented assistant makes: a banking assistant must tell \emph{``my top-up was reverted''} from \emph{``my top-up failed''} before it can act. New intents usually come with only a handful of labeled examples, so the intent classifier must learn fine distinctions from few labels. BANKING77~\citep{casanueva2020efficient} poses exactly this problem: 77 intents from a single domain, several of which overlap.
+
+A cheap way to learn from few labels is to start from a pretrained \emph{sentence encoder}, a model that maps a sentence to one vector. One can keep the encoder frozen and fit a linear classifier on its vectors, or adapt the encoder to the task first. SetFit~\citep{tunstall2022setfit} adapts it with a contrastive, Siamese objective on pairs of labeled sentences (same label or not) and then fits logistic regression (LR), and it reports large gains over standard fine-tuning with 8 labels per class. Two facts make the source of these gains unclear for intent detection. SetFit's backbones are Sentence Transformers, already trained on sentence pairs, and its main comparisons are with fine-tuning and prompt-based methods; its one comparison with its own frozen encoder, a linear probe added in the workshop version~\citep{tunstall2022setfitws}, covers tasks with 2--6 classes, not 77 fine-grained intents. Meanwhile, studies of intent detection find general-purpose sentence encoders strong without any fine-tuning~\citep{casanueva2020efficient,ma2022sentence}.
+
+We therefore ask \emph{how much SetFit's pair training adds over the frozen encoder it starts from, and what determines that gain}. The question is harder than it looks for three reasons. Few-shot differences are small relative to the variation between training samples, so comparisons must be paired. They depend on the training budget: at our milestone SetFit scored best at its first validation checkpoint and cross-entropy fine-tuning at its last, so a fixed budget could favor either. And the encoder's own contrastive pretraining may already contain what SetFit's adaptation would teach.
+
+We answer it with a controlled comparison on BANKING77 at 8 and 32 examples per intent. \fz{}, \ce{} and \sfit{} share the encoder, the nested training samples, the classifier and the selection data; every method's learning rate and update budget are tuned on the same validation split; and test scores are paired over three samples. Our contributions:
+\begin{itemize}
+\item \textbf{A budget-fair protocol.} Following our TA's milestone feedback, budgets are chosen on validation instead of fixed. This alone moves \ce{} from last place to joint first: it needed 8--16 times the updates we first gave it.
+\item \textbf{Random pairs add nothing; hard pairs do.} On \texttt{all-MiniLM-L6-v2}, \sfit's test macro-F1 is within \res{st-sffz-maxabs} points of \fz's on every seed at both sizes, but drawing half of each text's negatives from its nearest other-intent neighbors (\hn) gains \res{st-hnfz-8-d} and \res{st-hnfz-32-d} points on every seed and matches \ce{} at 8 shots for a fraction of its cost.
+\item \textbf{An encoder ablation.} Starting all methods from the non-contrastive checkpoint that \texttt{all-MiniLM-L6-v2} was trained from, \fz{} collapses and every adaptation gains \res{base-mingain}--\res{base-maxgain} points; SetFit's small gain reflects the strength of the pretrained encoder.
+\item \textbf{Analyses} of embedding geometry, per-intent changes, confusable intent pairs, cost, and a labeled error sample show that random pairs repair wording errors but confuse sibling intents, which hard negatives target.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Sentence encoders for few-shot intent detection.}
+Fixed sentence encoders are strong few-shot intent detectors. Casanueva et al.~\citep{casanueva2020efficient} introduced BANKING77 and showed that a small classifier on the concatenated fixed representations of two conversationally pretrained dual encoders (USE+ConveRT) beats fine-tuning BERT-large with 10 or 30 examples per intent (85.2 vs.\ 83.4 accuracy at 10 shots, 90.6 vs.\ 90.0 at 30), whereas mean-pooled BERT-large features in the same setup reach only 67.6 at 10 shots. Ma et al.~\citep{ma2022sentence} reach a related conclusion for episodic (5-way) few-shot intent detection: general-purpose sentence embeddings used as-is in a nearest-prototype classifier are competitive with meta-learned encoders, and fine-tuning a strong sentence encoder on other intent datasets can even lower BANKING77 accuracy. We ask the same question for supervised 77-way classification, against an adaptation method designed for a few labels.
+
+\paragraph{Contrastive adaptation and fine-grained intents.}
+Pair-based training is the common thread. Sentence-BERT~\citep{reimers2019sentence} trains siamese BERT encoders; its regression objective, a squared error between a pair's cosine similarity and its target, is the loss SetFit uses. SimCSE~\citep{gao2021simcse} shows that contrastive training spreads pretrained embeddings, which otherwise occupy a narrow cone (\emph{anisotropy}), more uniformly, and that hard negatives help further. SetFit~\citep{tunstall2022setfit} applies pair training to a few labeled examples per class and reports, at 8 per class, an average gain of 19.3 points over fine-tuning RoBERTa-large on five of its six test datasets (AGNews is left out of the average); none is an intent dataset. The arXiv version has no frozen-encoder baseline; the workshop version~\citep{tunstall2022setfitws} adds a linear probe on frozen paraphrase-mpnet-base-v2 embeddings, which SetFit beats at 8 shots on five of the six datasets and by 8.0 points on the five-dataset average.\footnote{Computed from the per-dataset scores in its Table~2; the printed linear-probe average (57.6) also includes AGNews.} For intents, CPFT~\citep{zhang2021cpft} pretrains RoBERTa-base contrastively on unlabeled intent utterances and adds a supervised contrastive loss to few-shot fine-tuning; removing that loss costs 2 points on BANKING77 at 5 shots. Zhang et al.~\citep{zhang2025clear} target confusable intents by prompting an LLM with pairs of similar intents, found with all-MiniLM-L6-v2 embeddings, to generate contrasting training data. Our hard-negative variant and confusable-pair analysis follow this focus on neighboring intents without adding data.
+
+\paragraph{Few-shot evaluation.}
+Fair few-shot comparisons need care with held-out data and budgets. Perez et al.~\citep{perez2021true} call few-shot learning that is tuned on a large validation set \emph{tuned few-shot learning} and show that it overstates what is achievable without held-out data; our protocol is tuned few-shot too, but every method gets the same validation set and search budget. Zhang et al.~\citep{zhang2021revisiting} find that the conventional fixed fine-tuning budget is often too short with few samples and recommend tuning the number of iterations per dataset, which we do for every trained method.
+
+\section{Approach}
+\paragraph{Task.} Given an English customer request $x$, a classifier predicts its intent $y$ among $C=77$. A training set $D_k$ holds $k\in\{8,32\}$ labeled requests per intent ($77k$ texts). An encoder $f_\theta$ maps a request to a unit vector in $\mathbb{R}^{384}$: attention-masked mean pooling over the last layer, Sentence-BERT's default~\citep{reimers2019sentence}, then $\ell_2$ normalization.
+
+\paragraph{Encoders.} Two initial encoders share the architecture (6 Transformer layers, hidden size 384, 22.7M parameters) and the tokenizer, and differ only in contrastive sentence training:
+\begin{itemize}
+\item \textbf{ST encoder}: \texttt{all-MiniLM-L6-v2}~\citep{allminilm}, fine-tuned with an in-batch contrastive objective on more than one billion training pairs (Reddit comments, citation pairs, duplicate questions, question--answer pairs, NLI, and more; none of the sources its card lists is an intent dataset).
+\item \textbf{Base encoder}: \texttt{MiniLM-L6-H384-uncased}~\citep{minilmbase}, the checkpoint the ST encoder was fine-tuned from. It keeps every second layer of MiniLM-L12-H384, which was distilled from a BERT-base-sized pretrained Transformer using English Wikipedia and BookCorpus~\citep{wang2020minilm}; it has no sentence-embedding training.
+\end{itemize}
+The base encoder tests the TA's hypothesis that the ST encoder's contrastive pretraining leaves SetFit little to add.
+
+\paragraph{Methods.} All methods train only on $D_k$.
+\fz{} fits multinomial logistic regression (LR; lbfgs, regularization $C=1$, intercept, at most 2,000 iterations) on the frozen embeddings $f_{\theta_0}(x)$.
+\ce{} trains $f_\theta$ and a linear head $W\in\mathbb{R}^{77\times384}$ jointly with cross-entropy on $Wf_\theta(x)$.
+\sfit{} pairs every anchor $x_i\in D_k$ with 4 distinct same-intent and 4 distinct different-intent partners (another intent drawn uniformly, then one of its texts), giving $8\times77k$ pairs (4,928 / 19,712 at $k=8/32$), and minimizes
+\begin{equation}
+\mathcal{L}_{\mathrm{pair}}=\frac{1}{B}\sum_{i=1}^{B}\bigl(\cos(f_\theta(x_i),f_\theta(x'_i))-z_i\bigr)^2,\qquad z_i=\mathbf{1}[y_i=y'_i],
+\end{equation}
+over batches of $B$ pairs, then re-embeds $D_k$ and fits the same LR as \fz. \fz{} is thus \sfit{} after zero updates, so any difference between them is caused by the pair training.
+\hn{}, the optional variant of our proposal, replaces 2 of each anchor's 4 negatives with its two nearest different-intent texts in $D_k$ under $f_{\theta_0}$ (cosine), keeps the pair count, and reuses \sfit's locked learning rate and budget.
+Our pairs differ from the SetFit paper's, which draws $R=20$ positive and $R$ negative pairs per class ($2RC=3{,}080$ pairs here) and trains one epoch at learning rate $10^{-3}$ with batch size 16~\citep{tunstall2022setfit} (the released library's v0.7.0 instead defaults to $2\cdot10^{-5}$ and draws $R$ positive and $R$ negative partners per training text~\citep{setfit2026}); we tune the learning rate and the number of updates instead, and 100 updates of 32 pairs (3,200 pairs) roughly match the paper's setting.
+
+\paragraph{Budgets chosen on validation (change since the milestone).}
+The update budget $U$ shapes the whole learning-rate schedule: \ce{} and \sfit{} use AdamW with linear warm-up over the first 10\% of $U$ updates and linear decay to zero at update $U$. At the milestone $U$ was fixed (300/1,000 for 8/32 shots), \sfit{} scored best at its first checkpoint and \ce{} at or near its last, so the schedules may have been unfair to both (TA feedback). Following the TA and Zhang et al.~\citep{zhang2021revisiting}, we now tune $U$ jointly with the learning rate $\eta\in\{10^{-5},3\cdot10^{-5}\}$ on seed-0 validation:
+\begin{itemize}
+\item The initial grids keep the milestone cap and extend where the milestone curves pointed: $U\in\{50,100,300\}$ / $\{100,300,1000\}$ for \sfit{} and $\{300,600,1200\}$ / $\{1000,2000,4000\}$ for \ce{} at 8 / 32 shots.
+\item Each run is validated every 10 updates up to update 100 (the milestone never looked before update 50/100), then every 50/100 updates, and keeps its best checkpoint (the earliest on ties). A \sfit{} checkpoint is scored by re-embedding $D_k$ and fitting LR.
+\item We lock the $(\eta,U)$ with the highest best-checkpoint validation macro-F1 (ties: smaller $U$, then smaller $\eta$). If the locked $U$ lies on an edge of its grid, we add the next budget beyond that edge ($\times2$ above, $\div2$ below) for both learning rates and select again, at most twice per edge. We fixed this rule before any final run.
+\end{itemize}
+Final runs train with the locked $(\eta,U)$, keep their best validation checkpoint, and are scored once on test.
+
+\paragraph{Implementation.} We wrote all code in PyTorch~\citep{paszke2019pytorch} with Hugging Face \texttt{transformers}~\citep{wolf2020transformers}: the encoder wrapper, pair samplers (including hard negatives), training loops, checkpoint and budget selection, per-component timing, and all analyses; LR and metrics come from scikit-learn~\citep{pedregosa2011scikit}. The official SetFit code~\citep{setfit2026} served only as a reference. Eleven offline tests on synthetic data cover every pipeline stage, and each run stores its configuration, environment, code hash, predictions, and validation curve.
+
+\section{Experiments}
+\paragraph{Data.} BANKING77~\citep{casanueva2020efficient,polyai2020banking77} has 13,083 English customer-service requests (10,003 train, 3,080 test; median 9 words) labeled with 77 banking intents, several of which overlap. For example, \emph{``My credit card got declined for top up!''} is \texttt{top\_up\_failed} but \emph{``I think my top up has been reverted''} is \texttt{top\_up\_reverted}; \emph{``How long does it take for a new card to ship?''} is \texttt{card\_arrival} but \emph{``When can I expect my card to arrive?''} is \texttt{card\_delivery\_estimate}. Our exact-text audit removes 4 duplicate training rows and the 6 training texts that also occur in test (9,993 remain; test is untouched). A stratified validation split (seed 2026) takes $\lfloor10\%\rfloor$ of each intent (965 texts); from the other 9,028 we draw, per seed, 8 and 32 texts per intent, the 8-shot set nested in the 32-shot set. Seed 0 is only for tuning; seeds 11, 22 and 33 give the final training samples, shared by all methods.
+
+\paragraph{Evaluation.} Test macro-F1, the unweighted mean of the 77 per-intent F1 scores, is the primary metric; accuracy is secondary. All methods share each seed's sample, so we report paired per-seed differences. We also measure per-intent test F1; the confusion rate $(C_{ab}+C_{ba})/(n_a+n_b)$ on five intent pairs locked from seed-0 \fz{} validation predictions; training wall time from the first update to the final classifier, including checkpoint selection; and the class geometry of each locked encoder on validation, i.e., the mean cosine similarity between texts of the same intent and between texts of different intents, the two quantities $\mathcal{L}_{\mathrm{pair}}$ pushes toward 1 and 0.
+
+\paragraph{Details.} Batches hold 32 sentences (\ce) or 32 pairs (\sfit); AdamW with weight decay 0.01, gradient clipping at 1.0, FP16 autocast, and 128-token truncation (never triggered). \ce's head uses learning rate $10^{-3}$, locked at the milestone because at the encoder's rate it barely learned. All runs used one NVIDIA L4 GPU on Google Cloud (PyTorch 2.14, transformers 5.20). Tuning and final runs shared the GPU with each other, so every reported time comes from a separate timing stage that re-runs each locked ST setting alone on the seed-0 sample (validation only); these re-runs reproduced the tuning runs' validation scores exactly. The training code was identical for all runs; the orchestration script gained the budget-extension option and the timing stage during the study, and each run records its code hash.
+
+\paragraph{Changes since the milestone.} Following the TA's feedback, we (i) tune each method's update budget on validation with checkpoints from update 10 on, instead of fixing it, (ii) add the base-encoder ablation, and (iii) lead each paragraph with its finding. As planned at the milestone, we also (iv) run the hard-negative variant, (v) report per-intent F1, and (vi) label the drawn errors. The data, splits, seeds, classifier and test protocol are unchanged: \fz{} reproduces its milestone predictions exactly, file for file.
+
+\subsection{Results}
+\begin{table}[t]
+\caption{Test macro-F1 (\%, mean $\pm$ sample SD over seeds 11/22/33) and the paired per-seed difference from \fz{} of the same encoder (mean [min, max], points). $(\eta,U)$: learning rate and update budget locked on seed-0 validation (\hn{} reuses \sfit's). ST: \texttt{all-MiniLM-L6-v2}; Base: its non-contrastive base checkpoint. Accuracy, the secondary metric, is within \res{acc-maxgap} points of macro-F1 in every row and ranks the methods identically (the test set has 40 requests per intent).}
+\label{tab:main}
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\IfFileExists{tables/main_results.tex}{\input{tables/main_results.tex}}{\textit{(pending)}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/budget_curves.pdf}
+\caption{Seed-0 validation macro-F1 at every checkpoint for each budget $U$ at the locked learning rate (zoomed to the region around \fz; CE starts near 0 from a random head). Solid: the locked budget, labeled at its selected checkpoint (open circle); dashed: the other budgets tried, including extensions. \sfit{} peaks early and close to \fz{} on the ST encoder; \ce{} needs hundreds of updates to pass \fz{} and keeps improving with longer budgets.}
+\label{fig:budgets}
+\end{figure}
+
+\begin{table}[t]
+\caption{Training time (s) of each locked setting on the ST encoder, re-run alone on one NVIDIA L4 on the seed-0 sample (validation only). ``No sel.'': the same run without checkpoint selection, i.e., pair building, encoder updates and the final classifier.}
+\label{tab:cost}
+\centering\small
+\IfFileExists{tables/cost.tex}{\input{tables/cost.tex}}{\textit{(timing pending)}}
+\end{table}
+
+\paragraph{Fair budgets overturn the milestone's ranking.} Tuning the update budget on validation moved \ce{} from last place to joint first. At the milestone, with 300/1,000 updates, \ce{} trailed \fz{} by 8.2/3.7 points on test. The validation-selected budgets are 8 and 16 times longer ($U=\res{st-ce-8-U}$ and $\res{st-ce-32-U}$), and with them \ce{} reaches \res{st-ce-8-f1} and \res{st-ce-32-f1} test macro-F1, \res{st-cefz-8-d} and \res{st-cefz-32-d} points above \fz{} (Table~\ref{tab:main}). Figure~\ref{fig:budgets} shows why the milestone misjudged it: \ce{} starts from a random head and needs several hundred updates just to pass \fz, and its curves keep rising as the schedule is stretched. The milestone argued that \ce's last 200 updates added little, so a longer budget would not help; but near the end of a linearly decaying schedule the learning rate approaches zero, so the tail of one schedule flattens by construction and says little about a longer one. The extension rule added budgets of \res{st-ce-8-ext} (8 shots) and \res{st-ce-32-ext} (32 shots) for \ce{} on both encoders, \res{st-sf-8-ext} for \sfit{} on the ST encoder at 8 shots (where 300 was kept), and \res{base-sf-8-ext} / \res{base-sf-32-ext} for \sfit{} on the base encoder. At 32 shots \ce's selected budget still lies on the edge of the extended grid, so \ce{} may gain slightly more.
+
+\paragraph{SetFit's random pairs add nothing to the ST encoder.} \sfit's validation curves peak within the first 100 updates and then decline (Figure~\ref{fig:budgets}), so the selected checkpoints are barely adapted (best updates \res{st-sf-8-steps} at 8 shots and \res{st-sf-32-steps} at 32 shots across the three seeds). The seed-0 validation peak in Figure~\ref{fig:budgets} (\res{st-sf-8-val0gain} points over \fz{} at 8 shots) is the best of eight tuning runs and does not carry over: on the final 8-shot seeds, \sfit's selected checkpoints differ from \fz{} by \res{st-sffz-8-vdmin} to \res{st-sffz-8-vdmax} points on validation. On test, \sfit{} differs from \fz{} by \res{st-sffz-8-dmin} to \res{st-sffz-8-dmax} points at 8 shots and \res{st-sffz-32-dmin} to \res{st-sffz-32-dmax} at 32 shots. Over the three 8-shot seeds it fixes \res{st-sf-8-fixes} of \fz's errors and introduces \res{st-sf-8-breaks} new ones. This confirms the milestone result under fair budgets: adaptation with random pairs does not improve on a frozen contrastive encoder.
+
+\paragraph{Hard negatives make the same training pay off.} \hn{} beats \fz{} on every seed, by \res{st-hnfz-8-d} [\res{st-hnfz-8-dmin}, \res{st-hnfz-8-dmax}] points at 8 shots and \res{st-hnfz-32-d} [\res{st-hnfz-32-dmin}, \res{st-hnfz-32-dmax}] at 32 shots, although it reuses \sfit's locked settings without any tuning of its own. Over the 8-shot seeds it fixes \res{st-hn-8-fixes} errors and introduces \res{st-hn-8-breaks}. At 8 shots it matches \ce{} at its tuned budget (\res{st-hn-8-f1} vs.\ \res{st-ce-8-f1}; per-seed difference \res{st-hnce-8-dmin} to \res{st-hnce-8-dmax}) at a fraction of its training time (Table~\ref{tab:cost}); at 32 shots \ce{} is ahead by \res{st-cehn-32-d} points on average (on \res{st-cehn-32-npos} of 3 seeds). At 8 shots, \hn's best checkpoints come late in its budget (updates \res{st-hn-8-steps} of 300), so a budget tuned for \hn{} might add more; at 32 shots they come earlier (\res{st-hn-32-steps}).
+
+\paragraph{Our best scores are close to published results.} On the same 3,080-request test set, in accuracy (the metric of prior work), \hn{} reaches \res{st-hn-8-acc} at 8 shots and \ce{} \res{st-ce-32-acc} at 32, within a point of fine-tuned BERT-large at 10 and 30 shots (83.4 and 90.0) and below USE+ConveRT (85.2 and 90.6)~\citep{casanueva2020efficient}.
+
+\paragraph{Without contrastive pretraining, every adaptation helps a lot.} The encoder ablation supports the TA's hypothesis that the ST encoder's contrastive pretraining leaves \sfit{} little to add. \fz{} on the base encoder reaches only \res{base-fz-8-f1} / \res{base-fz-32-f1}, and \sfit's pair training adds \res{base-sffz-8-d} / \res{base-sffz-32-d} points, with locked budgets of \res{base-sf-8-U} / \res{base-sf-32-U} updates and best checkpoints after hundreds of updates (\res{base-sf-8-steps} at 8 shots) rather than a few dozen. Hard negatives do not reliably help here (\res{base-hnsf-8-d} / \res{base-hnsf-32-d} points vs.\ \sfit, with mixed signs across seeds): neighbors in the base encoder's space are poor guides (Section~\ref{sec:analysis}). \ce{} gains most (\res{base-cefz-8-d} / \res{base-cefz-32-d}); at 32 shots it reaches \res{base-ce-32-f1}, within \res{ce-stbase-32-gap} points of \ce{} on the ST encoder and above the frozen ST encoder (\res{st-fz-32-f1}). With enough labeled data and updates, fine-tuning recovers much of what the billion-pair pretraining provides.
+
+\paragraph{Cost.} Table~\ref{tab:cost} times each locked setting alone on the GPU. \fz{} trains in about a second. \sfit{} and \hn{} take \res{st-hn-8-time}--\res{st-sf-32-time}\,s, about half to two thirds of it for checkpoint selection, which refits LR at every checkpoint (without selection: \res{st-hn-8-timens}--\res{st-hn-32-timens}\,s). \ce's long budgets cost \res{st-ce-8-time}\,s and \res{st-ce-32-time}\,s, \res{st-cehn-8-xtime} and \res{st-cehn-32-xtime} times \hn's. These times cover each full schedule: \ce's selected 32-shot checkpoints came at updates \res{st-ce-32-steps} of 16,000, so stopping early could save up to half of its time on some seeds but little on others. All methods fit in about 1\,GB of GPU memory.
+
+\newpage
+\section{Analysis}
+\label{sec:analysis}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/analysis.pdf}
+\caption{(a) Mean cosine similarity of validation texts from different intents ($x$) and from the same intent ($y$) under each locked encoder (8 shots, mean of 3 seeds); arrows start at \fz{}, i.e., the initial encoder. (b) Change in test F1 per intent relative to \fz{} on the ST encoder (mean of 3 seeds; each dot is one of the 77 intents). The bar is the mean, which equals the change in macro-F1.}
+\label{fig:analysis}
+\end{figure}
+
+\paragraph{Geometry explains the encoder ablation.} The base encoder places all requests in a narrow cone, the anisotropy SimCSE describes for pretrained language models~\citep{gao2021simcse}: on validation, texts of different intents have mean cosine \res{base-fz-8-between}, barely below texts of the same intent (\res{base-fz-8-within}). An $\ell_2$-regularized LR cannot separate 77 intents with 8 examples each in such a space. The ST encoder already spreads intents apart (\res{st-fz-8-between} vs.\ \res{st-fz-8-within}), and \sfit's selected checkpoints leave that geometry almost unchanged (Figure~\ref{fig:analysis}a). On the base encoder, every adaptation opens the cone: different intents drop to a mean cosine of \res{base-sf-8-between} (\sfit) and \res{base-ce-8-between} (\ce). Since $\mathcal{L}_{\mathrm{pair}}$ targets exactly these two quantities, \sfit{} has much to do on the base encoder and little on the ST encoder. It may also explain why hard negatives fail on the base encoder: when all texts look alike, a text's nearest other-intent neighbors are poor guides to the confusions that matter.
+
+\paragraph{Random pairs reshuffle; hard negatives improve broadly.} \sfit's per-intent changes on the ST encoder are small and mostly inconsistent across seeds (Figure~\ref{fig:analysis}b): at 8 shots, only \res{st-sffz-8-ngain} of the 77 intents improves on all three seeds, and \res{st-sffz-8-nloss} worsen on all three. \hn{} improves \res{st-hnfz-8-ngain} intents on every seed and worsens \res{st-hnfz-8-nloss}; \ce{} improves \res{st-cefz-8-ngain} and worsens \res{st-cefz-8-nloss}, so at 8 shots \hn{} matches \ce's mean gain while hurting fewer intents. On the five confusable pairs locked from seed-0 validation, pooled test confusion at 8 shots falls from \res{st-fz-8-conf}\% (\fz) and \res{st-sf-8-conf}\% (\sfit) to \res{st-hn-8-conf}\% (\hn; \ce{}: \res{st-ce-8-conf}\%). Most of \hn's reduction comes from \texttt{declined\_cash\_withdrawal} / \texttt{wrong\_amount\_of\_cash\_received} (\res{st-fz-8-pair1} $\to$ \res{st-hn-8-pair1} confusions over three seeds), while \texttt{top\_up\_failed} / \texttt{top\_up\_reverted} stays hard (\res{st-fz-8-pair2} $\to$ \res{st-hn-8-pair2}).
+
+\begin{table}[t]
+\caption{Error categories in the 40 randomly drawn seed-11, 8-shot test examples (10 per correctness cell of \sfit{} vs.\ \fz{}; the 10 examples both get right are controls). One annotator.}
+\label{tab:errors}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cell (10 examples each) & Close intents & Wording & Missing info & Other \\
+\midrule
+Both wrong & 7 & 2 & 1 & 0 \\
+\fz{} wrong, \sfit{} right & 3 & 6 & 1 & 0 \\
+\fz{} right, \sfit{} wrong & 7 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Error analysis.} \sfit{} repairs wording errors but creates confusions between sibling intents. We labeled the 30 randomly drawn errors (Table~\ref{tab:errors}) as \emph{close intents} (the prediction is a sibling of the gold intent, such as two top-up problems, and one cue word decides, or the text fits both), \emph{wording} (an intent from another area is reached through shared words), \emph{missing information} (the text lacks the deciding detail), or \emph{other} (the gold label looks wrong). Six of the ten \fz{} errors that \sfit{} fixes are wording errors, e.g., \emph{``I need a new PIN''} (\fz: \texttt{get\_physical\_card}; \sfit: \texttt{change\_pin}). Seven of its ten new errors are sibling confusions, e.g., \emph{``Are there limits on auto top-up?''} (\texttt{automatic\_top\_up} $\to$ \texttt{top\_up\_limits}), and sibling confusions also dominate the errors both make. Random negatives rarely supply the sibling that matters: each negative partner comes from a given other intent with probability $1/76$. Hard negatives supply exactly these partners.
+
+\section{Conclusion}
+We compared SetFit with a frozen sentence encoder and with cross-entropy fine-tuning on BANKING77, giving every method the same samples, classifier, selection data and search budget. Three lessons follow. First, training budgets must be chosen on validation, not fixed: \ce{} needed 8--16 times the milestone's updates and then moved from last place to joint first, and the flat tail of a decaying schedule is no evidence that more training will not help. Second, SetFit's pair training with random negatives adds nothing to an encoder that is already contrastively pretrained; its value appears where the pretraining is missing (\res{base-sffz-8-d} points on the base encoder at 8 shots) or when the pairs are hard (\res{st-hnfz-8-d} / \res{st-hnfz-32-d} points with hard negatives). Third, for a practitioner with a strong sentence encoder, \hn{} gives \ce's 8-shot accuracy at a fraction of its cost and with fewer intents hurt, and \fz{} remains a strong baseline that trains in about a second.
+
+\paragraph{Limitations.} We study one dataset, one small encoder family, and two training sizes, with three paired seeds. The three final samples are not independent draws: at 32 shots any two share about \res{overlap-32}\% of their texts (\res{overlap-8}\% at 8 shots), and all \res{min-pool} for the smallest intent, so the SDs may understate sampling variation. All methods are tuned on a single seed with 965 validation examples, which is tuned rather than true few-shot learning~\citep{perez2021true}. Four locked budgets still lie on the edge of their extended grids (\ce{} at 32 shots on both encoders, and \sfit{} on the base encoder at both sizes), so those scores may be slight underestimates, and \hn{} reuses \sfit's settings instead of its own. The error categories come from one annotator on 40 examples. Natural next steps are to tune \hn{} directly, to test 2 and 4 shots per intent, where labels are scarcest, and to select budgets without a large validation set.
+
+\newpage
+
+\paragraph{Team contributions}
+Tian Zhou implemented the encoder-training loops and CE tuning. Liping Zhu built the data audit, the splits, the pair sampler and the hard-negative variant. Jim Lu implemented Frozen+LR, the metrics, timing and error analysis, and ran the final experiments on the team's Google Cloud VM. Each member wrote the report sections on their components and reviewed another member's code.
+
+\bibliographystyle{unsrt}
+\IfFileExists{references.bib}{\bibliography{references}}{}
+
+\end{document}

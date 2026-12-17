@@ -8,6 +8,37 @@ terminal, and you download the results at the end.
 Time: about 20 minutes of one-time setup, then an estimated 20–35 minutes of GPU runs
 for the whole study. The smoke stage prints the real seconds per update.
 
+## For teammates: using the team's VM
+
+Steps 0–4 below are already done. The team's VM is **`setfit-l4`** in zone
+**`us-east4-a`** (g2-standard-4 with one NVIDIA L4), in the project **NLP Final Project**
+(`nlp-final-project-515215`). It is a copy of the first VM, `instance-20261122-174111` in
+`northamerica-northeast2-b`, which could no longer start because that zone had no free
+L4. The copy was made from the machine image `setfit-image`. Don't start the old VM.
+
+1. In the console, select **NLP Final Project**, then *Compute Engine → VM instances*. If
+   `setfit-l4` is stopped, select it and click **Start / Resume**.
+2. Click **SSH** next to `setfit-l4`.
+3. Switch to the account that holds the setup:
+
+```
+sudo -iu g13727328374a
+```
+
+Everyone who clicks SSH gets their own Linux user with an empty home folder. The
+clone, the Python environment, `data/`, `results/`, the GitHub deploy key and the `tmux`
+session all live in `/home/g13727328374a`. After `sudo -iu`, `~` points there, so every
+command in this guide works as written. Continue at step 5: `tmux attach -t setfit`, or
+start a new session if none is running.
+
+4. Agree in the team chat before you start:
+   - **One person runs stages at a time.** There is one GPU and one results folder.
+   - **Whoever finishes last stops the VM** (*⋮ → Stop*). It bills the shared credits
+     every hour it runs, even when idle.
+
+If `setfit-l4` won't start because no L4 is free in `us-east4-a`, try again later, or
+ask the project owner to copy it to another zone from `setfit-image`.
+
 ## 0. Before you start (once per project)
 
 1. **Billing.** The project must be linked to the billing account that holds the course
@@ -236,3 +267,43 @@ touched.
 - **"PyTorch is installed but cannot see the GPU":** the driver is older than the
   PyTorch build needs; create the VM from the newest Deep Learning on Linux version.
 - **Data audit or SHA-256 mismatch, or a crashed run:** same as in `COLAB_SETUP.md`.
+
+## 8. Final-report protocol (December 2026)
+
+The final report's runs use the same pipeline with three additions: update budgets tuned on
+validation, the encoder ablation (`--encoder base`), and SetFit-HN (hard negatives). They were run
+on `setfit-l4` in a separate working copy, `/home/g13727328374a/coms4705_setfit_final`, so the
+team clone and its milestone `results/` stay untouched. Outputs go to `results_final/` (the
+default `--results`), logs to `results_final/logs/`.
+
+For each encoder (`st` = all-MiniLM-L6-v2, `base` = nreimers/MiniLM-L6-H384-uncased):
+
+```
+./vm_run.sh --stage smoke --encoder base
+./vm_run.sh --stage frozen --encoder base
+./vm_run.sh --stage tune --encoder base          # learning rate x budget grid from config.BUDGETS
+./vm_run.sh --stage select --encoder base        # prints "on a grid edge" when a budget is on the edge
+```
+
+**Grid extensions.** If a locked budget is the largest (or smallest) of its grid, tune the next
+budget beyond that edge (x2 above, /2 below) for both learning rates, then re-select with
+`--force`; at most two extensions per edge. Example:
+
+```
+./vm_run.sh --stage tune --encoder base --methods ce --shots 8 --budgets 2400
+./vm_run.sh --stage select --encoder base --methods ce --shots 8 --force
+```
+
+Then the final runs (SetFit-HN reuses SetFit's locked settings), the timing stage, and the
+summary:
+
+```
+./vm_run.sh --stage final --encoder base
+./vm_run.sh --stage timing                       # alone on the GPU: the times the report cites
+./vm_run.sh --stage collect
+```
+
+`timing` re-runs each locked setting on the seed-0 sample (validation only), so run it when no
+other job uses the GPU. The report's figures, tables and number macros come from
+`python make_report_assets.py --results ../results_final --out ../final_report` (run from
+`experiments/`, on a copy of `results_final/`).

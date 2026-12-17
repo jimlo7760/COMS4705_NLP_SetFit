@@ -1,7 +1,7 @@
 """CE tuning: jointly train the encoder and a 77-way linear head with cross-entropy.
 
 The head sits on the same unit-normalised sentence vector the other methods use.
-Validation every eval_every updates scores the model's own head (no LR fits).
+Validation at every step in spec.eval_steps scores the model's own head (no LR fits).
 
 Watch the first tuning run: with a randomly initialised head on unit-norm inputs and
 encoder-sized learning rates (1e-5 / 3e-5), the head can learn very slowly. If the
@@ -33,7 +33,7 @@ def _head_predict(head: nn.Module, device):
 def run_ce(spec: RunSpec, data: RunData, encoder_factory, device, use_amp: bool):
     set_seed(spec.seed)
     rng = np.random.default_rng(spec.seed)
-    enc = encoder_factory()
+    enc = encoder_factory(spec.encoder)
     head = nn.Linear(enc.dim, data.n_classes).to(device)   # initialised under the run seed
     model = nn.ModuleDict({"encoder": enc, "head": head})
     texts = data.train["text"].tolist()
@@ -41,6 +41,7 @@ def run_ce(spec: RunSpec, data: RunData, encoder_factory, device, use_amp: bool)
     val_texts = data.val["text"].tolist()
     y_val = data.val["label_id"].to_numpy()
     predict = _head_predict(head, device)
+    eval_steps = set(spec.eval_steps)
 
     reset_peak_memory(device)
     T = TimeLedger(device)
@@ -76,7 +77,7 @@ def run_ce(spec: RunSpec, data: RunData, encoder_factory, device, use_amp: bool)
             loss_curve.append([step, float(np.mean(window))])
             window = []
 
-        if step % spec.eval_every == 0:
+        if step in eval_steps:
             with T.section("checkpoint_validation"):
                 m = compute_metrics(y_val, predict(enc.encode(val_texts)), data.n_classes)
                 if m["macro_f1"] > best_f1:  # strict: ties keep the earlier checkpoint
@@ -89,7 +90,7 @@ def run_ce(spec: RunSpec, data: RunData, encoder_factory, device, use_amp: bool)
                 f"val macro-F1 {m['macro_f1']:.4f}")
 
     if best_state is None:
-        raise ValueError("no validation checkpoint: max_updates must be >= eval_every")
+        raise ValueError("no validation checkpoint: max_updates must be >= 1")
     model.load_state_dict(best_state)
     wall = wall_clock(device) - t0
 

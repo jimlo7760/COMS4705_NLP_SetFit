@@ -1,4 +1,4 @@
-"""all-MiniLM-L6-v2 as a trainable sentence encoder.
+"""all-MiniLM-L6-v2 (or its base checkpoint) as a trainable sentence encoder.
 
 Same computation as the sentence-transformers pipeline for this checkpoint:
 Transformer -> attention-masked mean pooling -> L2 normalisation (384-d), but written
@@ -24,11 +24,21 @@ class SentenceEncoder(nn.Module):
         self.device = torch.device(device) if device is not None else get_device()
         self.use_amp = bool(use_amp) and self.device.type == "cuda"
         self.max_length = max_length
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         try:  # the checkpoint has no pooler weights; mean pooling does not use one
             self.model = AutoModel.from_pretrained(model_id, add_pooling_layer=False)
         except TypeError:
             self.model = AutoModel.from_pretrained(model_id)
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+            self.tokenizer_id = model_id
+        except (OSError, ValueError):
+            # A checkpoint without tokenizer files: use the main encoder's tokenizer, which is
+            # only valid if the vocabularies match (both MiniLM checkpoints use BERT's uncased
+            # 30,522-token WordPiece vocabulary).
+            self.tokenizer = AutoTokenizer.from_pretrained(C.MODEL_ID)
+            self.tokenizer_id = C.MODEL_ID
+            if len(self.tokenizer) != self.model.config.vocab_size:
+                raise
         self.model.to(self.device)
         self.dim = int(self.model.config.hidden_size)
         self.commit = getattr(self.model.config, "_commit_hash", None)

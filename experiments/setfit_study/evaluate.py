@@ -22,6 +22,21 @@ def compute_metrics(y_true, y_pred, n_classes: int) -> dict:
     }
 
 
+def class_geometry(X, y) -> dict:
+    """Mean cosine similarity between texts of the same intent (self-pairs excluded) and of
+    different intents. SetFit's pair loss pushes these towards 1 and 0."""
+    X = np.asarray(X, dtype=np.float64)
+    X = X / np.clip(np.linalg.norm(X, axis=1, keepdims=True), 1e-12, None)
+    y = np.asarray(y)
+    S = X @ X.T
+    same = y[:, None] == y[None, :]
+    np.fill_diagonal(same, False)
+    diff = y[:, None] != y[None, :]
+    within, between = float(S[same].mean()), float(S[diff].mean())
+    return {"within_cos": round(within, 5), "between_cos": round(between, 5),
+            "gap": round(within - between, 5)}
+
+
 def fit_logreg(X, y):
     """The single LR configuration shared by Frozen+LR and SetFit (lbfgs, C=1, intercept)."""
     clf = LogisticRegression(**C.LR_PARAMS)
