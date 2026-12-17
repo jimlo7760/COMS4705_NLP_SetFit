@@ -5,6 +5,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 \usepackage{url}
@@ -159,7 +160,7 @@ The update budget $U$ shapes the whole learning-rate schedule: \ce{} and \sfit{}
 \end{itemize}
 Final runs train with the locked $(\eta,U)$, keep their best validation checkpoint, and are scored once on test.
 
-\paragraph{Implementation.} We wrote all code in PyTorch~\citep{paszke2019pytorch} with Hugging Face \texttt{transformers}~\citep{wolf2020transformers}: the encoder wrapper, pair samplers (including hard negatives), training loops, checkpoint and budget selection, per-component timing, and all analyses; LR and metrics come from scikit-learn~\citep{pedregosa2011scikit}. The official SetFit code~\citep{setfit2026} served only as a reference. Eleven offline tests on synthetic data cover every pipeline stage, and each run stores its configuration, environment, code hash, predictions, and validation curve.
+\paragraph{Implementation.} We wrote all code in PyTorch~\citep{paszke2019pytorch} with Hugging Face \texttt{transformers}~\citep{wolf2020transformers}: the encoder wrapper, pair samplers (including hard negatives), training loops, checkpoint and budget selection, per-component timing, and all analyses; LR and metrics come from scikit-learn~\citep{pedregosa2011scikit}. The official SetFit code~\citep{setfit2026} served only as a reference. All 57 tests passed on CPU. Each run records its configuration, environment, code hash, predictions and validation curve.
 
 \section{Experiments}
 \paragraph{Data.} BANKING77~\citep{casanueva2020efficient,polyai2020banking77} has 13,083 English customer-service requests (10,003 train, 3,080 test; median 9 words) labeled with 77 banking intents, several of which overlap. For example, \emph{``My credit card got declined for top up!''} is \texttt{top\_up\_failed} but \emph{``I think my top up has been reverted''} is \texttt{top\_up\_reverted}; \emph{``How long does it take for a new card to ship?''} is \texttt{card\_arrival} but \emph{``When can I expect my card to arrive?''} is \texttt{card\_delivery\_estimate}. Our exact-text audit removes 4 duplicate training rows and the 6 training texts that also occur in test (9,993 remain; test is untouched). A stratified validation split (seed 2026) takes $\lfloor10\%\rfloor$ of each intent (965 texts); from the other 9,028 we draw, per seed, 8 and 32 texts per intent, the 8-shot set nested in the 32-shot set. Seed 0 is only for tuning; seeds 11, 22 and 33 give the final training samples, shared by all methods.
@@ -236,6 +237,12 @@ Both wrong & 7 & 2 & 1 & 0 \\
 
 \paragraph{Error analysis.} \sfit{} repairs wording errors but creates confusions between sibling intents. We labeled the 30 randomly drawn errors (Table~\ref{tab:errors}) as \emph{close intents} (the prediction is a sibling of the gold intent, such as two top-up problems, and one cue word decides, or the text fits both), \emph{wording} (an intent from another area is reached through shared words), \emph{missing information} (the text lacks the deciding detail), or \emph{other} (the gold label looks wrong). Six of the ten \fz{} errors that \sfit{} fixes are wording errors, e.g., \emph{``I need a new PIN''} (\fz: \texttt{get\_physical\_card}; \sfit: \texttt{change\_pin}). Seven of its ten new errors are sibling confusions, e.g., \emph{``Are there limits on auto top-up?''} (\texttt{automatic\_top\_up} $\to$ \texttt{top\_up\_limits}), and sibling confusions also dominate the errors both make. Random negatives rarely supply the sibling that matters: each negative partner comes from a given other intent with probability $1/76$. Hard negatives supply exactly these partners.
 
+\paragraph{Verification.} We independently reconstructed all eight training samples, including row order and labels. After trimming whitespace, the training pool, validation set and test set shared no exact texts. Ignoring case, punctuation and spacing yielded 19 shared strings between the pool and test set. Only 0--2 appeared in each final 8-shot sample and 5--7 in each 32-shot sample. We retained the original splits.
+
+Using both initial encoders on CPU, we checked all 49,280 hard-negative selections against a full ranking of other-intent texts by cosine similarity. Every selected score matched the corresponding top-two score within $2\times10^{-6}$. Adding checks for invalid neighbors and infeasible sample counts preserved the ordered pairs in all 24 sampling configurations.
+
+We recomputed accuracy and macro-F1 from archived predictions for 18 milestone and 36 follow-up runs. Both metrics matched their logs within $10^{-10}$. The archive lacked the dedicated predictions for Table~1. We therefore checked the reported accuracies against the frozen baselines and net error corrections. All 16 agreed to one decimal place. These totals cannot independently verify the adapted models' final macro-F1.
+
 \section{Conclusion}
 We compared SetFit with a frozen sentence encoder and with cross-entropy fine-tuning on BANKING77, giving every method the same samples, classifier, selection data and search budget. Three lessons follow. First, training budgets must be chosen on validation, not fixed: \ce{} needed 8--16 times the milestone's updates and then moved from last place to joint first, and the flat tail of a decaying schedule is no evidence that more training will not help. Second, SetFit's pair training with random negatives adds nothing to an encoder that is already contrastively pretrained; its value appears where the pretraining is missing (\res{base-sffz-8-d} points on the base encoder at 8 shots) or when the pairs are hard (\res{st-hnfz-8-d} / \res{st-hnfz-32-d} points with hard negatives). Third, for a practitioner with a strong sentence encoder, \hn{} gives \ce's 8-shot accuracy at a fraction of its cost and with fewer intents hurt, and \fz{} remains a strong baseline that trains in about a second.
 
@@ -244,7 +251,7 @@ We compared SetFit with a frozen sentence encoder and with cross-entropy fine-tu
 \newpage
 
 \paragraph{Team contributions}
-Tian Zhou implemented the encoder-training loops and CE tuning. Liping Zhu built the data audit, the splits, the pair sampler and the hard-negative variant. Jim Lu implemented Frozen+LR, the metrics, timing and error analysis, and ran the final experiments on the team's Google Cloud VM. Each member wrote the report sections on their components and reviewed another member's code.
+Tian Zhou implemented the encoder-training loops and CE tuning. Liping Zhu built the data audit, the splits, the pair sampler and the hard-negative variant. She also verified the splits, pair selection and archived scores and added regression tests. Jim Lu implemented Frozen+LR, the metrics, timing and error analysis, and ran the final experiments on the team's Google Cloud VM. Each member wrote the report sections on their components and reviewed another member's code.
 
 \bibliographystyle{unsrt}
 \IfFileExists{references.bib}{\bibliography{references}}{}

@@ -31,14 +31,18 @@ def test_explicit_grids():
     assert eval_steps("ce", 32, 2000) == list(range(100,2001,100))
 
 
-def test_dense_validation_preserves_legacy_trajectory(tmp_path):
+def test_dense_validation_preserves_legacy_trajectory(tmp_path, monkeypatch):
     tr, va, labels = small_data()
     dev = torch.device("cpu")
     job = make_job("test", "sentence", "setfit", 8, 11, 1e-3, updates=100)
     result, _ = train(job, tr, va, labels, DummyEncoder, dev, False, tmp_path / "sf")
+    # Recreate the milestone cadence only for this control.
+    monkeypatch.setattr(C, "DENSE_EVAL_UNTIL", 0)
     old, _ = run_setfit(RunSpec(C.SETFIT, 8, 11, "tuning", lr=1e-3,
                                max_updates=100, eval_every=50),
-                        RunData(tr, va, None, labels), DummyEncoder, dev, False)
+                        RunData(tr, va, None, labels), lambda _encoder: DummyEncoder(), dev, False)
+    assert [h["step"] for h in old["history"]] == [50, 100]
+    assert [h["step"] for h in result["history"]] == list(range(0, 101, 10))
     dense_by_step = {h["step"]:h["val_macro_f1"] for h in result["history"]}
     for h in old["history"]:
         assert dense_by_step[h["step"]] == pytest.approx(h["val_macro_f1"], abs=1e-10)

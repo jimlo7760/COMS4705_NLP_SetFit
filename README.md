@@ -9,7 +9,7 @@ COMS 4705 (Fall 2026) final project.
 | [`experiments/`](experiments/) | The `setfit_study` pipeline, tests, the Colab notebook and the Colab and GCP VM guides. |
 | [`data/`](data/) | The raw BANKING77 CSVs and the cleaned validation, test and few-shot training splits the pipeline built from them. See [Data](#data). |
 | [`final_report/`](final_report/) | Final report (`COMS4705_Final_Report.tex`, `.pdf`), its bibliography, figures, generated tables and number macros. |
-| [`results_final/`](results_final/) | Output of the final-report runs (both encoders, budget tuning, SetFit-HN, timing). See [Final-report results](#final-report-results). |
+| `results_final/` | Generated locally by the final protocol. The repository includes the final tables and figures. See [Final-report results](#final-report-results). |
 | [`results/`](results/) | Output of the milestone run (per-run records, predictions, summary tables, the LaTeX results table and the tuning-curve figure). See [Milestone results](#milestone-results). |
 
 The pipeline writes `data/` and its results folder (`results_final/` by default; the milestone run
@@ -20,6 +20,43 @@ Each LaTeX folder compiles on its own with pdfLaTeX: open the folder in Overleaf
 
 To run the experiments, see [`experiments/COLAB_SETUP.md`](experiments/COLAB_SETUP.md) or
 [`experiments/GCP_VM_SETUP.md`](experiments/GCP_VM_SETUP.md).
+
+## Verification and regression tests
+
+The pair sampler now rejects infeasible requests before sampling and checks neighbor indices,
+labels, uniqueness and embedding validity. On identical CPU inputs, the ordered pairs matched
+the original sampler across all 24 configurations. The checkpoint regression test now compares
+the milestone schedule (steps 50 and 100) against validation every ten steps from step zero.
+The suite includes 29 new sampler cases and six new prediction-alignment cases. All 57 tests passed.
+
+From a full checkout with the [experiment dependencies](experiments/requirements.txt) installed,
+run the following commands from the repository root on macOS or Linux. Use a fresh output directory.
+
+```bash
+PYTHONPATH=experiments python -m pytest -q experiments/tests verification
+python verification/audit.py --out ../banking77-audit
+```
+
+The [audit](verification/audit.py) reconstructs the eight nested samples, checks for cross-split
+overlap, verifies random pairs and recomputes test metrics from the 18 milestone and 36 follow-up
+prediction files. It also checks the final tables against the frozen controls and published error
+transitions. The archived runs use separate protocols. The dedicated final-run predictions are
+absent, so the audit cannot recompute final macro-F1 for the adapted models.
+
+To check the two nearest other-intent neighbors per anchor, use the public model revisions
+recorded in the follow-up runs. The optional commands below require the Hugging Face CLI.
+Without model paths the audit explicitly skips this step.
+
+```bash
+hf download sentence-transformers/all-MiniLM-L6-v2 --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --include 'model.safetensors' '*.json' 'vocab.txt' --local-dir ../models/st
+hf download nreimers/MiniLM-L6-H384-uncased --revision 3276f0fac9d818781d7a1327b3ff818fc4e643c0 --include 'pytorch_model.bin' '*.json' 'vocab.txt' --local-dir ../models/base
+HF_HUB_OFFLINE=1 python verification/audit.py --out ../banking77-full --models ../models
+```
+
+The CPU checks used Python 3.12.16, PyTorch 2.8.0, Transformers 4.57.3, NumPy 2.3.5,
+pandas 2.2.3, scikit-learn 1.8.0 and pytest 8.4.2. Use LF line endings for the checked-in splits.
+The code archive in `final_report/` contains source and tests. The audit and its prediction
+fixtures use the repository's `data/`, `results/` and `final_report/tables/` directories.
 
 ## Data
 
@@ -53,15 +90,14 @@ The final report ([`final_report/`](final_report/)) uses a revised protocol, run
 
 - each method's learning rate **and update budget** are tuned on seed-0 validation, with
   checkpoints every 10 updates up to update 100; a budget on the edge of its grid got up to two
-  extensions ([`results_final/selected_hparams.json`](results_final/selected_hparams.json));
+  extensions (see [selected budgets](final_report/tables/main_results.tex));
 - every method also starts from the non-contrastive base checkpoint of all-MiniLM-L6-v2
   (`nreimers/MiniLM-L6-H384-uncased`);
 - **SetFit-HN**: 2 of each text's 4 negatives are its nearest other-intent training texts under the
   initial encoder (reuses SetFit's locked settings).
 
 Test macro-F1 (%), mean ± SD over seeds 11, 22 and 33, and the paired difference from Frozen+LR
-(mean [min, max]) ([`results_final/summary.csv`](results_final/summary.csv),
-[`results_final/paired_differences.csv`](results_final/paired_differences.csv)):
+(mean [min, max]) ([Table 1](final_report/tables/main_results.tex)):
 
 | Encoder | Method | Macro-F1, 8-shot | Macro-F1, 32-shot | Δ vs Frozen+LR, 8-shot | Δ vs Frozen+LR, 32-shot | (lr, updates), 8-shot | (lr, updates), 32-shot |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -75,7 +111,7 @@ Test macro-F1 (%), mean ± SD over seeds 11, 22 and 33, and the paired differenc
 | MiniLM-L6 base | SetFit-HN | 58.8 ± 4.3 | 75.1 ± 0.6 | +19.9 [+16.2, +21.9] | +19.2 [+18.6, +19.8] | 3e-05, 1,200 | 3e-05, 4,000 |
 
 Training time of each locked setting, re-run alone on the GPU on the seed-0 sample
-([`results_final/timing_summary.csv`](results_final/timing_summary.csv)):
+([timing summary](final_report/tables/timing_summary.csv)):
 
 | Method (all-MiniLM-L6-v2) | Train time (s), 8-shot | Train time (s), 32-shot |
 | --- | ---: | ---: |
