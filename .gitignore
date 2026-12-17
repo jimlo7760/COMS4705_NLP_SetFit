@@ -25,3 +25,6 @@ __pycache__/
 .idea/
 .vscode/
 .Rhistory
+
+.venv-followup/
+/results/final_followup/checkpoints/

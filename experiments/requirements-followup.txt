@@ -1,0 +1,10 @@
+# Keep an existing working CUDA-enabled torch installation. bootstrap_followup.sh
+# installs torch only when missing; runtime versions are recorded with the results.
+transformers==5.20.2
+scikit-learn==1.7.2
+numpy==2.2.6
+pandas==2.3.3
+matplotlib>=3.9,<4
+pytest>=8,<10
+joblib>=1.4
+nbformat>=5.10

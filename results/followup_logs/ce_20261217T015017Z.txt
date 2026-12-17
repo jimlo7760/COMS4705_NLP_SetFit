@@ -1,0 +1,156 @@
+[01:50:23] [1/6] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 576.49it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 2755.48it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:50:35] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 100: val F1 0.60643
+[01:50:41] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 200: val F1 0.66008
+[01:50:47] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 300: val F1 0.71997
+[01:50:54] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 400: val F1 0.75771
+[01:51:00] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 500: val F1 0.76253
+[01:51:07] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 600: val F1 0.79379
+[01:51:13] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 700: val F1 0.80118
+[01:51:20] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 800: val F1 0.81391
+[01:51:27] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 900: val F1 0.81745
+[01:51:33] ce_budget_sentence_ce_k32_s11_lr3e-05_u1000 step 1000: val F1 0.82183
+[01:51:34] [2/6] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1119.21it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3230.05it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:51:41] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 100: val F1 0.46108
+[01:51:47] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 200: val F1 0.62596
+[01:51:54] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 300: val F1 0.72465
+[01:52:00] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 400: val F1 0.74776
+[01:52:06] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 500: val F1 0.75440
+[01:52:13] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 600: val F1 0.80339
+[01:52:19] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 700: val F1 0.82060
+[01:52:26] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 800: val F1 0.84488
+[01:52:32] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 900: val F1 0.85307
+[01:52:38] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1000: val F1 0.87011
+[01:52:45] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1100: val F1 0.88179
+[01:52:51] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1200: val F1 0.87709
+[01:52:58] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1300: val F1 0.89083
+[01:53:04] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1400: val F1 0.89086
+[01:53:11] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1500: val F1 0.88731
+[01:53:18] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1600: val F1 0.88995
+[01:53:24] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1700: val F1 0.89178
+[01:53:30] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1800: val F1 0.88998
+[01:53:36] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 1900: val F1 0.89147
+[01:53:42] ce_budget_sentence_ce_k32_s11_lr3e-05_u2000 step 2000: val F1 0.89375
+[01:53:43] [3/6] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 980.83it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3690.40it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:53:50] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 100: val F1 0.52649
+[01:53:56] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 200: val F1 0.68378
+[01:54:03] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 300: val F1 0.73080
+[01:54:09] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 400: val F1 0.75957
+[01:54:16] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 500: val F1 0.77920
+[01:54:23] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 600: val F1 0.81439
+[01:54:30] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 700: val F1 0.82408
+[01:54:37] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 800: val F1 0.83719
+[01:54:43] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 900: val F1 0.84115
+[01:54:49] ce_budget_sentence_ce_k32_s22_lr3e-05_u1000 step 1000: val F1 0.84473
+[01:54:50] [4/6] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 922.43it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8557.04it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:54:57] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 100: val F1 0.39834
+[01:55:03] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 200: val F1 0.63228
+[01:55:10] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 300: val F1 0.71191
+[01:55:16] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 400: val F1 0.75473
+[01:55:23] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 500: val F1 0.78229
+[01:55:30] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 600: val F1 0.82282
+[01:55:36] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 700: val F1 0.84082
+[01:55:43] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 800: val F1 0.85725
+[01:55:49] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 900: val F1 0.85558
+[01:55:56] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1000: val F1 0.87424
+[01:56:02] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1100: val F1 0.87560
+[01:56:09] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1200: val F1 0.88400
+[01:56:15] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1300: val F1 0.88769
+[01:56:21] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1400: val F1 0.88593
+[01:56:27] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1500: val F1 0.88584
+[01:56:34] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1600: val F1 0.88061
+[01:56:41] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1700: val F1 0.88986
+[01:56:47] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1800: val F1 0.88711
+[01:56:54] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 1900: val F1 0.88570
+[01:57:00] ce_budget_sentence_ce_k32_s22_lr3e-05_u2000 step 2000: val F1 0.88441
+[01:57:01] [5/6] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1174.78it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3350.85it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:57:07] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 100: val F1 0.54320
+[01:57:14] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 200: val F1 0.67665
+[01:57:21] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 300: val F1 0.73253
+[01:57:28] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 400: val F1 0.73970
+[01:57:34] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 500: val F1 0.78482
+[01:57:41] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 600: val F1 0.78327
+[01:57:48] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 700: val F1 0.81165
+[01:57:54] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 800: val F1 0.81994
+[01:58:00] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 900: val F1 0.82422
+[01:58:07] ce_budget_sentence_ce_k32_s33_lr3e-05_u1000 step 1000: val F1 0.82268
+[01:58:07] [6/6] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1179.41it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 2698.09it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:58:15] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 100: val F1 0.40178
+[01:58:21] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 200: val F1 0.64452
+[01:58:28] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 300: val F1 0.72541
+[01:58:35] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 400: val F1 0.72701
+[01:58:41] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 500: val F1 0.79441
+[01:58:48] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 600: val F1 0.79493
+[01:58:55] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 700: val F1 0.83023
+[01:59:01] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 800: val F1 0.84100
+[01:59:07] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 900: val F1 0.86069
+[01:59:13] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1000: val F1 0.86522
+[01:59:20] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1100: val F1 0.86971
+[01:59:26] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1200: val F1 0.88187
+[01:59:33] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1300: val F1 0.88607
+[01:59:40] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1400: val F1 0.88772
+[01:59:46] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1500: val F1 0.88774
+[01:59:53] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1600: val F1 0.88837
+[02:00:00] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1700: val F1 0.89090
+[02:00:06] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1800: val F1 0.89072
+[02:00:13] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 1900: val F1 0.89112
+[02:00:20] ce_budget_sentence_ce_k32_s33_lr3e-05_u2000 step 2000: val F1 0.89107

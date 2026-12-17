@@ -1,0 +1,41 @@
+row_id,true_id_frozen,pred_id_frozen,true_label_frozen,pred_label_frozen,true_id_setfit,pred_id_setfit,true_label_setfit,pred_label_setfit,correctness_group,text,human_error_type,human_comment,reviewer,review_status
+92,33,33,exchange_rate,exchange_rate,33,33,exchange_rate,exchange_rate,both_correct,Can you explain your exchange rate policy to me?,,,,not_reviewed
+1076,7,7,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_cheque_or_cash_deposit,7,7,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_cheque_or_cash_deposit,both_correct,I deposited cash this morning and I am still waiting,,,,not_reviewed
+515,2,2,age_limit,age_limit,2,2,age_limit,age_limit,both_correct,How old do my children need to be to open an account?,,,,not_reviewed
+1952,19,19,card_swallowed,card_swallowed,19,19,card_swallowed,card_swallowed,both_correct,My card has been swallowed by an ATM,,,,not_reviewed
+2573,76,76,wrong_exchange_rate_for_cash_withdrawal,wrong_exchange_rate_for_cash_withdrawal,76,76,wrong_exchange_rate_for_cash_withdrawal,wrong_exchange_rate_for_cash_withdrawal,both_correct,Why was the exchange rate different when I withdrew my cash?,,,,not_reviewed
+1118,17,17,card_payment_not_recognised,card_payment_not_recognised,17,17,card_payment_not_recognised,card_payment_not_recognised,both_correct,What is the payment in my account that I did not do?,,,,not_reviewed
+242,37,37,fiat_currency_support,fiat_currency_support,37,37,fiat_currency_support,fiat_currency_support,both_correct,Do you support all fiat currencies?,,,,not_reviewed
+1424,23,23,compromised_card,compromised_card,23,23,compromised_card,compromised_card,both_correct,"The transactions showing up are strange, I think my card was used without me knowing.",,,,not_reviewed
+1131,31,31,edit_personal_details,edit_personal_details,31,31,edit_personal_details,edit_personal_details,both_correct,Where can I go to modify my detail?,,,,not_reviewed
+1966,63,63,transaction_charged_twice,transaction_charged_twice,63,63,transaction_charged_twice,transaction_charged_twice,both_correct,Why is there more then one charge on my card I only paid for one not twice how can I fix this?,,,,not_reviewed
+2154,22,39,change_pin,get_physical_card,22,22,change_pin,change_pin,fixed,I need a new PIN.,,,,not_reviewed
+1770,0,52,Refund_not_showing_up,request_refund,0,0,Refund_not_showing_up,Refund_not_showing_up,fixed,"I asked for a refund last week but nothing has happened yet, can you help me please?",,,,not_reviewed
+807,16,64,card_payment_fee_charged,transfer_fee_charged,16,16,card_payment_fee_charged,card_payment_fee_charged,fixed,There is an unauthorized fee.,,,,not_reviewed
+283,13,67,card_delivery_estimate,transfer_timing,13,13,card_delivery_estimate,card_delivery_estimate,fixed,How long will it take to get to me?,,,,not_reviewed
+2424,40,30,getting_spare_card,disposable_card_limits,40,40,getting_spare_card,getting_spare_card,fixed,I need a few more physical cards.,,,,not_reviewed
+2684,6,67,balance_not_updated_after_bank_transfer,transfer_timing,6,6,balance_not_updated_after_bank_transfer,balance_not_updated_after_bank_transfer,fixed,When will my balance update after a transfer?,,,,not_reviewed
+2641,59,15,top_up_failed,card_not_working,59,59,top_up_failed,top_up_failed,fixed,"Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?",,,,not_reviewed
+1774,0,52,Refund_not_showing_up,request_refund,0,0,Refund_not_showing_up,Refund_not_showing_up,fixed,"Hi, As suggested by you, i have asked the seller to initiate the refund, it has been a week and i haven't received my money. Please advise.",,,,not_reviewed
+265,37,33,fiat_currency_support,exchange_rate,37,37,fiat_currency_support,fiat_currency_support,fixed,What currencies are used in your exchange?,,,,not_reviewed
+816,16,17,card_payment_fee_charged,card_payment_not_recognised,16,16,card_payment_fee_charged,card_payment_fee_charged,fixed,I made a card payment and a fee is showing up?,,,,not_reviewed
+630,56,56,top_up_by_bank_transfer_charge,top_up_by_bank_transfer_charge,56,65,top_up_by_bank_transfer_charge,transfer_into_account,introduced,Please tell me about SWIFT transfers at this bank.,,,,not_reviewed
+2575,76,76,wrong_exchange_rate_for_cash_withdrawal,wrong_exchange_rate_for_cash_withdrawal,76,4,wrong_exchange_rate_for_cash_withdrawal,atm_support,introduced,Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home,,,,not_reviewed
+1401,23,23,compromised_card,compromised_card,23,55,compromised_card,terminate_account,introduced,someone is using my account,,,,not_reviewed
+613,56,56,top_up_by_bank_transfer_charge,top_up_by_bank_transfer_charge,56,64,top_up_by_bank_transfer_charge,transfer_fee_charged,introduced,Will there be any charges for money received?,,,,not_reviewed
+1052,7,7,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_cheque_or_cash_deposit,7,46,balance_not_updated_after_cheque_or_cash_deposit,pending_card_payment,introduced,I made a deposit this morning but it is still pending?,,,,not_reviewed
+280,13,13,card_delivery_estimate,card_delivery_estimate,13,44,card_delivery_estimate,order_physical_card,introduced,I need my card now!,,,,not_reviewed
+2351,65,65,transfer_into_account,transfer_into_account,65,67,transfer_into_account,transfer_timing,introduced,How does a transfer work?,,,,not_reviewed
+1823,26,26,declined_card_payment,declined_card_payment,26,11,declined_card_payment,card_acceptance,introduced,My card was not accepted.,,,,not_reviewed
+20,12,12,card_arrival,card_arrival,12,42,card_arrival,lost_or_stolen_card,introduced,"I did not get my card yet, is it lost?",,,,not_reviewed
+218,47,47,pending_cash_withdrawal,pending_cash_withdrawal,47,66,pending_cash_withdrawal,transfer_not_received_by_recipient,introduced,"Hi,I tried to get some money out but the machine was not working .The transaction still seems in progress! Can you please check what's going on.I don't want to be charged for money that I did not received.",,,,not_reviewed
+857,66,36,transfer_not_received_by_recipient,failed_transfer,66,36,transfer_not_received_by_recipient,failed_transfer,both_wrong,I need to find out why my transfer didn't get there.,,,,not_reviewed
+1412,23,55,compromised_card,terminate_account,23,55,compromised_card,terminate_account,both_wrong,How can I stop fraud on my account right now?,,,,not_reviewed
+2597,76,20,wrong_exchange_rate_for_cash_withdrawal,cash_withdrawal_charge,76,20,wrong_exchange_rate_for_cash_withdrawal,cash_withdrawal_charge,both_wrong,I used the ATM machine to get money out for Holiday shopping and saw the outrageous charges. Why is that? I would not have used the ATM if I had known!,,,,not_reviewed
+3047,25,44,country_support,order_physical_card,25,44,country_support,order_physical_card,both_wrong,"I'm not in the UK, is it possible for me to still get a card?",,,,not_reviewed
+1721,28,26,declined_transfer,declined_card_payment,28,26,declined_transfer,declined_card_payment,both_wrong,Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?,,,,not_reviewed
+2735,21,42,cash_withdrawal_not_recognised,lost_or_stolen_card,21,42,cash_withdrawal_not_recognised,lost_or_stolen_card,both_wrong,i think someone is using my card to withdraw money. Someone stole my wallet. What can I do? it is urgent.,,,,not_reviewed
+2758,21,47,cash_withdrawal_not_recognised,pending_cash_withdrawal,21,47,cash_withdrawal_not_recognised,pending_cash_withdrawal,both_wrong,A cash withdrawal is showing up that I didn't do.,,,,not_reviewed
+991,11,44,card_acceptance,order_physical_card,11,44,card_acceptance,order_physical_card,both_wrong,Can I make online purchases with my card?,,,,not_reviewed
+2172,8,34,beneficiary_not_allowed,exchange_via_app,8,34,beneficiary_not_allowed,exchange_via_app,both_wrong,What's the deal with no cryptocurrency on your app?,,,,not_reviewed
+2669,59,48,top_up_failed,pending_top_up,59,61,top_up_failed,top_up_reverted,both_wrong,I don't think my top up is working correctly,,,,not_reviewed

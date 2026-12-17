@@ -85,3 +85,20 @@ points below Frozen+LR while training 16 to 50 times longer
 Run IDs read `<method>_k<shots>_seed<seed>[_lr<lr>][_hlr<head lr>]_<phase>`, where the phase is
 `tuning` (validation only) or `final` (scored once on test). The stage logs in `results/logs/`
 are not tracked in Git, since `*.log` is ignored.
+
+## Final follow-up experiments
+
+The follow-up code is in `experiments/setfit_study/followup*.py`.
+It evaluates earlier SetFit checkpoints, compares 1,000- and
+2,000-update CE schedules, and repeats the comparison with the
+base MiniLM encoder.
+
+The experiment protocol and reproduction commands are documented in
+[experiments/FOLLOWUP_README.md](experiments/FOLLOWUP_README.md).
+Dependencies are listed in `experiments/requirements-followup.txt`.
+
+New experiment records, validation/test predictions, tables and figures
+are in `results/final_followup/`.
+Stage logs are in `results/followup_logs/`.
+
+The existing milestone data and results are preserved.

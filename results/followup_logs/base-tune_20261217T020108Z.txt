@@ -1,0 +1,210 @@
+[02:01:13] [1/8] base_tune_base_setfit_k8_s0_lr1e-05_u300 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 323.32it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8943.83it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:01:18] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 0: val F1 0.38657
+[02:01:21] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 10: val F1 0.38224
+[02:01:22] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 20: val F1 0.39265
+[02:01:25] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 30: val F1 0.41013
+[02:01:27] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 40: val F1 0.41649
+[02:01:29] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 50: val F1 0.41153
+[02:01:31] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 60: val F1 0.40267
+[02:01:34] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 70: val F1 0.38737
+[02:01:36] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 80: val F1 0.40399
+[02:01:38] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 90: val F1 0.40894
+[02:01:41] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 100: val F1 0.42154
+[02:01:46] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 150: val F1 0.48134
+[02:01:51] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 200: val F1 0.49368
+[02:01:56] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 250: val F1 0.51813
+[02:02:01] base_tune_base_setfit_k8_s0_lr1e-05_u300 step 300: val F1 0.51789
+[02:02:03] [2/8] base_tune_base_setfit_k8_s0_lr3e-05_u300 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 840.98it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 10294.40it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:02:04] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 0: val F1 0.38657
+[02:02:06] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 10: val F1 0.38216
+[02:02:09] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 20: val F1 0.42110
+[02:02:11] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 30: val F1 0.39977
+[02:02:13] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 40: val F1 0.39751
+[02:02:15] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 50: val F1 0.42779
+[02:02:18] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 60: val F1 0.44099
+[02:02:20] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 70: val F1 0.45278
+[02:02:22] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 80: val F1 0.48773
+[02:02:24] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 90: val F1 0.50008
+[02:02:26] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 100: val F1 0.50509
+[02:02:31] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 150: val F1 0.55648
+[02:02:36] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 200: val F1 0.54406
+[02:02:41] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 250: val F1 0.55961
+[02:02:46] base_tune_base_setfit_k8_s0_lr3e-05_u300 step 300: val F1 0.55744
+[02:02:48] [3/8] base_tune_base_ce_k8_s0_lr1e-05_u300 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 917.99it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8107.49it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:02:52] base_tune_base_ce_k8_s0_lr1e-05_u300 step 50: val F1 0.02943
+[02:02:55] base_tune_base_ce_k8_s0_lr1e-05_u300 step 100: val F1 0.32598
+[02:02:59] base_tune_base_ce_k8_s0_lr1e-05_u300 step 150: val F1 0.38798
+[02:03:03] base_tune_base_ce_k8_s0_lr1e-05_u300 step 200: val F1 0.40644
+[02:03:06] base_tune_base_ce_k8_s0_lr1e-05_u300 step 250: val F1 0.42761
+[02:03:10] base_tune_base_ce_k8_s0_lr1e-05_u300 step 300: val F1 0.43559
+[02:03:10] [4/8] base_tune_base_ce_k8_s0_lr3e-05_u300 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 941.02it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8510.28it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:03:14] base_tune_base_ce_k8_s0_lr3e-05_u300 step 50: val F1 0.13224
+[02:03:18] base_tune_base_ce_k8_s0_lr3e-05_u300 step 100: val F1 0.37823
+[02:03:21] base_tune_base_ce_k8_s0_lr3e-05_u300 step 150: val F1 0.46884
+[02:03:25] base_tune_base_ce_k8_s0_lr3e-05_u300 step 200: val F1 0.52250
+[02:03:28] base_tune_base_ce_k8_s0_lr3e-05_u300 step 250: val F1 0.53972
+[02:03:31] base_tune_base_ce_k8_s0_lr3e-05_u300 step 300: val F1 0.55359
+[02:03:32] [5/8] base_tune_base_setfit_k32_s0_lr1e-05_u1000 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1132.37it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8917.29it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:03:35] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 0: val F1 0.55102
+[02:03:38] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 10: val F1 0.55098
+[02:03:42] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 20: val F1 0.55799
+[02:03:45] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 30: val F1 0.56913
+[02:03:49] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 40: val F1 0.57118
+[02:03:52] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 50: val F1 0.58476
+[02:03:56] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 60: val F1 0.59685
+[02:04:01] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 70: val F1 0.61218
+[02:04:05] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 80: val F1 0.61249
+[02:04:10] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 90: val F1 0.61214
+[02:04:16] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 100: val F1 0.61520
+[02:04:29] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 200: val F1 0.67965
+[02:04:41] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 300: val F1 0.66578
+[02:04:52] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 400: val F1 0.66767
+[02:05:03] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 500: val F1 0.66933
+[02:05:14] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 600: val F1 0.68745
+[02:05:24] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 700: val F1 0.68378
+[02:05:36] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 800: val F1 0.68665
+[02:05:47] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 900: val F1 0.68728
+[02:05:59] base_tune_base_setfit_k32_s0_lr1e-05_u1000 step 1000: val F1 0.69035
+[02:06:03] [6/8] base_tune_base_setfit_k32_s0_lr3e-05_u1000 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 912.88it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 18336.35it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:06:06] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 0: val F1 0.55102
+[02:06:10] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 10: val F1 0.55302
+[02:06:14] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 20: val F1 0.57061
+[02:06:17] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 30: val F1 0.58538
+[02:06:21] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 40: val F1 0.60849
+[02:06:25] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 50: val F1 0.61382
+[02:06:30] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 60: val F1 0.61649
+[02:06:36] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 70: val F1 0.63076
+[02:06:41] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 80: val F1 0.64780
+[02:06:46] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 90: val F1 0.66025
+[02:06:52] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 100: val F1 0.66270
+[02:07:03] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 200: val F1 0.68294
+[02:07:14] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 300: val F1 0.68521
+[02:07:25] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 400: val F1 0.70205
+[02:07:38] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 500: val F1 0.71859
+[02:07:49] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 600: val F1 0.73483
+[02:08:00] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 700: val F1 0.72658
+[02:08:12] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 800: val F1 0.73768
+[02:08:23] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 900: val F1 0.74023
+[02:08:33] base_tune_base_setfit_k32_s0_lr3e-05_u1000 step 1000: val F1 0.73641
+[02:08:38] [7/8] base_tune_base_ce_k32_s0_lr1e-05_u2000 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 861.22it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 10502.92it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:08:45] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 100: val F1 0.02892
+[02:08:52] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 200: val F1 0.36898
+[02:08:58] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 300: val F1 0.53228
+[02:09:04] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 400: val F1 0.58562
+[02:09:10] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 500: val F1 0.63956
+[02:09:16] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 600: val F1 0.65663
+[02:09:22] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 700: val F1 0.68155
+[02:09:29] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 800: val F1 0.71325
+[02:09:35] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 900: val F1 0.71108
+[02:09:42] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1000: val F1 0.72209
+[02:09:48] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1100: val F1 0.73084
+[02:09:55] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1200: val F1 0.73857
+[02:10:01] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1300: val F1 0.74452
+[02:10:08] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1400: val F1 0.76074
+[02:10:14] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1500: val F1 0.77061
+[02:10:21] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1600: val F1 0.77419
+[02:10:28] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1700: val F1 0.77945
+[02:10:34] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1800: val F1 0.78493
+[02:10:40] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 1900: val F1 0.78425
+[02:10:47] base_tune_base_ce_k32_s0_lr1e-05_u2000 step 2000: val F1 0.78092
+[02:10:48] [8/8] base_tune_base_ce_k32_s0_lr3e-05_u2000 on cuda
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 860.02it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 8029.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--nreimers--MiniLM-L6-H384-uncased/snapshots/3276f0fac9d818781d7a1327b3ff818fc4e643c0
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[02:10:55] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 100: val F1 0.06334
+[02:11:01] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 200: val F1 0.42678
+[02:11:08] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 300: val F1 0.55200
+[02:11:15] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 400: val F1 0.61589
+[02:11:21] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 500: val F1 0.66998
+[02:11:28] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 600: val F1 0.71013
+[02:11:35] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 700: val F1 0.76097
+[02:11:41] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 800: val F1 0.78385
+[02:11:48] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 900: val F1 0.79215
+[02:11:54] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1000: val F1 0.80477
+[02:12:00] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1100: val F1 0.80549
+[02:12:07] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1200: val F1 0.82785
+[02:12:13] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1300: val F1 0.82663
+[02:12:20] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1400: val F1 0.83621
+[02:12:26] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1500: val F1 0.84249
+[02:12:33] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1600: val F1 0.83546
+[02:12:39] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1700: val F1 0.83937
+[02:12:45] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1800: val F1 0.84075
+[02:12:52] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 1900: val F1 0.84713
+[02:12:58] base_tune_base_ce_k32_s0_lr3e-05_u2000 step 2000: val F1 0.84461

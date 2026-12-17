@@ -1,0 +1,99 @@
+{
+  "job": {
+    "id": "smoke_sentence_setfit_k8_s0_lr1e-05_u10",
+    "group": "smoke",
+    "model": "sentence",
+    "method": "setfit",
+    "k": 8,
+    "seed": 0,
+    "lr": 1e-05,
+    "head_lr": null,
+    "updates": 10,
+    "eval_steps": [
+      0,
+      10
+    ]
+  },
+  "best_step": 0,
+  "best_val_macro_f1": 0.781145514834489,
+  "coarse_grid_best": {
+    "step": 10,
+    "train_loss": 0.13254165649414062,
+    "val_macro_f1": 0.778516748826038,
+    "val_accuracy": 0.7813471502590673,
+    "lr_n_iter": 10,
+    "lr_converged": true,
+    "next_update_learning_rates": [
+      0.0
+    ]
+  },
+  "history": [
+    {
+      "step": 0,
+      "train_loss": null,
+      "val_macro_f1": 0.781145514834489,
+      "val_accuracy": 0.7854922279792746,
+      "lr_n_iter": 10,
+      "lr_converged": true
+    },
+    {
+      "step": 10,
+      "train_loss": 0.13254165649414062,
+      "val_macro_f1": 0.778516748826038,
+      "val_accuracy": 0.7813471502590673,
+      "lr_n_iter": 10,
+      "lr_converged": true,
+      "next_update_learning_rates": [
+        0.0
+      ]
+    }
+  ],
+  "loss_curve": [
+    [
+      10,
+      0.13254165649414062
+    ]
+  ],
+  "n_pairs": 4928,
+  "n_train": 616,
+  "n_val": 965,
+  "test_macro_f1": null,
+  "timing": {
+    "training_wall_sec": 2.9191271830004553,
+    "components_sec": {
+      "pair_build": 0.022812109998994856,
+      "checkpoint_train_embedding": 0.23485402799997246,
+      "checkpoint_lr_fit": 1.0150073269996938,
+      "checkpoint_validation": 0.5381815070013545,
+      "checkpoint_selection": 0.056567339999674005,
+      "encoder_update": 0.7523978220015124,
+      "final_train_embedding": 0.15073146800023096,
+      "final_lr_fit": 0.10351621600057115
+    },
+    "artifact_write_sec": 0.1567707150006754
+  },
+  "peak_gpu_memory_mib": 960.1,
+  "classifier_info": {
+    "lr_n_iter": 10,
+    "lr_converged": true
+  },
+  "protocol_sha256": "2c6982c89051c74f99da8de4ffb420200688dd35ffb286725fa783071951ad2f",
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "code_fingerprint": "1785920455c4f454",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "gpu_memory_gb": 22.0,
+    "transformers": "5.20.2",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "encode_batch_size": 256,
+  "amp_fp16": true
+}

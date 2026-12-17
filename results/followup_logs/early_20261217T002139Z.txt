@@ -1,0 +1,243 @@
+[00:21:44] [1/12] early_sentence_frozen_k8_s11_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 538.71it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3165.06it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:21:48] early_sentence_frozen_k8_s11_u0 step 0: val F1 0.77941
+[00:21:49] [2/12] early_sentence_setfit_k8_s11_lr1e-05_u300 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1142.42it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3115.12it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:21:50] early_sentence_setfit_k8_s11_lr1e-05_u300 step 0: val F1 0.77941
+[00:21:52] early_sentence_setfit_k8_s11_lr1e-05_u300 step 10: val F1 0.78345
+[00:21:53] early_sentence_setfit_k8_s11_lr1e-05_u300 step 20: val F1 0.78499
+[00:21:54] early_sentence_setfit_k8_s11_lr1e-05_u300 step 30: val F1 0.78578
+[00:21:55] early_sentence_setfit_k8_s11_lr1e-05_u300 step 40: val F1 0.79138
+[00:21:56] early_sentence_setfit_k8_s11_lr1e-05_u300 step 50: val F1 0.78934
+[00:21:58] early_sentence_setfit_k8_s11_lr1e-05_u300 step 60: val F1 0.78535
+[00:21:59] early_sentence_setfit_k8_s11_lr1e-05_u300 step 70: val F1 0.78317
+[00:22:00] early_sentence_setfit_k8_s11_lr1e-05_u300 step 80: val F1 0.78472
+[00:22:02] early_sentence_setfit_k8_s11_lr1e-05_u300 step 90: val F1 0.78887
+[00:22:04] early_sentence_setfit_k8_s11_lr1e-05_u300 step 100: val F1 0.78330
+[00:22:07] early_sentence_setfit_k8_s11_lr1e-05_u300 step 150: val F1 0.77645
+[00:22:11] early_sentence_setfit_k8_s11_lr1e-05_u300 step 200: val F1 0.77502
+[00:22:14] early_sentence_setfit_k8_s11_lr1e-05_u300 step 250: val F1 0.77342
+[00:22:18] early_sentence_setfit_k8_s11_lr1e-05_u300 step 300: val F1 0.77448
+[00:22:19] [3/12] early_sentence_frozen_k8_s22_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1260.63it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3026.50it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:22:20] early_sentence_frozen_k8_s22_u0 step 0: val F1 0.78110
+[00:22:20] [4/12] early_sentence_setfit_k8_s22_lr1e-05_u300 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1301.83it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3037.15it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:22:22] early_sentence_setfit_k8_s22_lr1e-05_u300 step 0: val F1 0.78110
+[00:22:23] early_sentence_setfit_k8_s22_lr1e-05_u300 step 10: val F1 0.77928
+[00:22:24] early_sentence_setfit_k8_s22_lr1e-05_u300 step 20: val F1 0.77795
+[00:22:25] early_sentence_setfit_k8_s22_lr1e-05_u300 step 30: val F1 0.76989
+[00:22:26] early_sentence_setfit_k8_s22_lr1e-05_u300 step 40: val F1 0.76507
+[00:22:27] early_sentence_setfit_k8_s22_lr1e-05_u300 step 50: val F1 0.77305
+[00:22:29] early_sentence_setfit_k8_s22_lr1e-05_u300 step 60: val F1 0.77284
+[00:22:31] early_sentence_setfit_k8_s22_lr1e-05_u300 step 70: val F1 0.77261
+[00:22:34] early_sentence_setfit_k8_s22_lr1e-05_u300 step 80: val F1 0.77032
+[00:22:35] early_sentence_setfit_k8_s22_lr1e-05_u300 step 90: val F1 0.76491
+[00:22:37] early_sentence_setfit_k8_s22_lr1e-05_u300 step 100: val F1 0.76743
+[00:22:40] early_sentence_setfit_k8_s22_lr1e-05_u300 step 150: val F1 0.76921
+[00:22:43] early_sentence_setfit_k8_s22_lr1e-05_u300 step 200: val F1 0.77236
+[00:22:46] early_sentence_setfit_k8_s22_lr1e-05_u300 step 250: val F1 0.77128
+[00:22:48] early_sentence_setfit_k8_s22_lr1e-05_u300 step 300: val F1 0.77186
+[00:22:50] [5/12] early_sentence_frozen_k8_s33_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1309.03it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3016.26it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:22:51] early_sentence_frozen_k8_s33_u0 step 0: val F1 0.78344
+[00:22:51] [6/12] early_sentence_setfit_k8_s33_lr1e-05_u300 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1189.54it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3082.05it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:22:52] early_sentence_setfit_k8_s33_lr1e-05_u300 step 0: val F1 0.78344
+[00:22:53] early_sentence_setfit_k8_s33_lr1e-05_u300 step 10: val F1 0.78352
+[00:22:54] early_sentence_setfit_k8_s33_lr1e-05_u300 step 20: val F1 0.77953
+[00:22:56] early_sentence_setfit_k8_s33_lr1e-05_u300 step 30: val F1 0.78123
+[00:22:57] early_sentence_setfit_k8_s33_lr1e-05_u300 step 40: val F1 0.77711
+[00:22:58] early_sentence_setfit_k8_s33_lr1e-05_u300 step 50: val F1 0.77531
+[00:23:00] early_sentence_setfit_k8_s33_lr1e-05_u300 step 60: val F1 0.77036
+[00:23:01] early_sentence_setfit_k8_s33_lr1e-05_u300 step 70: val F1 0.76706
+[00:23:02] early_sentence_setfit_k8_s33_lr1e-05_u300 step 80: val F1 0.76755
+[00:23:04] early_sentence_setfit_k8_s33_lr1e-05_u300 step 90: val F1 0.77153
+[00:23:05] early_sentence_setfit_k8_s33_lr1e-05_u300 step 100: val F1 0.76372
+[00:23:08] early_sentence_setfit_k8_s33_lr1e-05_u300 step 150: val F1 0.75866
+[00:23:11] early_sentence_setfit_k8_s33_lr1e-05_u300 step 200: val F1 0.76463
+[00:23:14] early_sentence_setfit_k8_s33_lr1e-05_u300 step 250: val F1 0.76734
+[00:23:17] early_sentence_setfit_k8_s33_lr1e-05_u300 step 300: val F1 0.76645
+[00:23:18] [7/12] early_sentence_frozen_k32_s11_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1206.40it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3025.70it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:23:19] early_sentence_frozen_k32_s11_u0 step 0: val F1 0.87358
+[00:23:20] [8/12] early_sentence_setfit_k32_s11_lr1e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1162.27it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3111.16it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:23:22] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 0: val F1 0.87358
+[00:23:25] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 10: val F1 0.87331
+[00:23:28] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 20: val F1 0.87513
+[00:23:30] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 30: val F1 0.87420
+[00:23:32] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 40: val F1 0.87029
+[00:23:35] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 50: val F1 0.86871
+[00:23:36] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 60: val F1 0.86635
+[00:23:39] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 70: val F1 0.86319
+[00:23:42] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 80: val F1 0.86282
+[00:23:44] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 90: val F1 0.86635
+[00:23:47] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 100: val F1 0.86632
+[00:23:53] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 200: val F1 0.85247
+[00:23:58] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 300: val F1 0.84343
+[00:24:03] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 400: val F1 0.83475
+[00:24:11] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 500: val F1 0.82983
+[00:24:16] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 600: val F1 0.83007
+[00:24:21] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 700: val F1 0.83237
+[00:24:30] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 800: val F1 0.82793
+[00:24:37] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 900: val F1 0.82844
+[00:24:44] early_sentence_setfit_k32_s11_lr1e-05_u1000 step 1000: val F1 0.82737
+[00:24:47] [9/12] early_sentence_frozen_k32_s22_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1203.93it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3116.84it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:24:50] early_sentence_frozen_k32_s22_u0 step 0: val F1 0.87259
+[00:24:50] [10/12] early_sentence_setfit_k32_s22_lr1e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1349.58it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3081.80it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:24:52] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 0: val F1 0.87259
+[00:24:54] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 10: val F1 0.87259
+[00:24:57] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 20: val F1 0.87259
+[00:24:59] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 30: val F1 0.86808
+[00:25:01] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 40: val F1 0.86959
+[00:25:03] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 50: val F1 0.87036
+[00:25:06] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 60: val F1 0.86780
+[00:25:08] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 70: val F1 0.86665
+[00:25:11] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 80: val F1 0.86381
+[00:25:14] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 90: val F1 0.86158
+[00:25:16] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 100: val F1 0.86427
+[00:25:22] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 200: val F1 0.85346
+[00:25:27] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 300: val F1 0.84476
+[00:25:33] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 400: val F1 0.84218
+[00:25:40] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 500: val F1 0.83660
+[00:25:46] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 600: val F1 0.84332
+[00:25:51] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 700: val F1 0.84190
+[00:25:57] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 800: val F1 0.83483
+[00:26:02] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 900: val F1 0.83214
+[00:26:09] early_sentence_setfit_k32_s22_lr1e-05_u1000 step 1000: val F1 0.83332
+[00:26:10] [11/12] early_sentence_frozen_k32_s33_u0 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1264.21it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3044.86it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:26:13] early_sentence_frozen_k32_s33_u0 step 0: val F1 0.86129
+[00:26:14] [12/12] early_sentence_setfit_k32_s33_lr1e-05_u1000 on cuda
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1238.61it/s]
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 3090.84it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/tz2751/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:26:16] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 0: val F1 0.86129
+[00:26:20] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 10: val F1 0.86129
+[00:26:22] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 20: val F1 0.85863
+[00:26:24] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 30: val F1 0.85965
+[00:26:26] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 40: val F1 0.86133
+[00:26:28] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 50: val F1 0.86355
+[00:26:31] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 60: val F1 0.86525
+[00:26:34] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 70: val F1 0.86464
+[00:26:37] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 80: val F1 0.86377
+[00:26:41] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 90: val F1 0.86104
+[00:26:42] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 100: val F1 0.86019
+[00:26:48] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 200: val F1 0.85689
+[00:26:55] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 300: val F1 0.85022
+[00:27:00] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 400: val F1 0.85022
+[00:27:08] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 500: val F1 0.84509
+[00:27:13] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 600: val F1 0.84877
+[00:27:20] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 700: val F1 0.84764
+[00:27:25] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 800: val F1 0.84482
+[00:27:31] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 900: val F1 0.84474
+[00:27:38] early_sentence_setfit_k32_s33_lr1e-05_u1000 step 1000: val F1 0.84633
